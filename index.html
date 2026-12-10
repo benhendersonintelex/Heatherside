@@ -215,12 +215,51 @@
                 <span id="syncProgressDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                 <span id="syncProgressHeadline" class="text-xs font-semibold text-white">Initializing sync pipeline...</span>
               </div>
-              <span id="syncEnginePill" class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
-                GitHub Gemini Feed (events.json)
-              </span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button
+                  id="triggerGithubRunBtn"
+                  type="button"
+                  class="px-2.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer"
+                  title="Trigger your GitHub Action right now to run Gemini against the live school websites"
+                >
+                  Run Live Check Now
+                </button>
+                <button
+                  id="toggleGithubTokenBtn"
+                  type="button"
+                  class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer"
+                >
+                  GitHub Trigger Setup
+                </button>
+              </div>
             </div>
 
-            <ul id="syncStepsList" class="space-y-1 text-[11px] font-mono text-slate-300 max-h-32 overflow-y-auto">
+            <!-- Collapsible GitHub Dispatch Settings (auto-detects owner/repo on *.github.io) -->
+            <div id="githubTokenDrawer" class="hidden pt-2 border-t border-slate-800 space-y-2 text-[11px]">
+              <p class="text-slate-300 leading-snug">
+                To trigger a live Gemini check on demand from this page, enter your GitHub <code class="text-emerald-300">owner/repo</code> and a Fine-Grained Personal Access Token with <strong>Actions: Read &amp; Write</strong> permission:
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                <input
+                  id="ghRepoInput"
+                  type="text"
+                  placeholder="owner/repo (e.g. jsmith/heatherside-planner)"
+                  class="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1 text-xs text-white font-mono focus:outline-none focus:border-emerald-400"
+                />
+                <input
+                  id="ghPatInput"
+                  type="password"
+                  placeholder="github_pat_... (Actions: Read & Write)"
+                  class="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1 text-xs text-white font-mono focus:outline-none focus:border-emerald-400"
+                />
+              </div>
+              <div class="flex items-center justify-end gap-1.5">
+                <button id="clearGhPatBtn" type="button" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] cursor-pointer">Clear</button>
+                <button id="saveGhPatBtn" type="button" class="px-3 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-[11px] cursor-pointer">Save &amp; Run Live Check</button>
+              </div>
+            </div>
+
+            <ul id="syncStepsList" class="space-y-1 text-[11px] font-mono text-slate-300 max-h-36 overflow-y-auto">
               <!-- Live log lines appended here -->
             </ul>
           </div>
@@ -454,6 +493,8 @@ jobs:
     const STORAGE_KEY_PREFS     = 'heatherside_dual_prefs_v8';
     const STORAGE_KEY_INF_URL   = 'heatherside_infant_newsletter_url_v8';
     const STORAGE_KEY_JUN_URL   = 'heatherside_junior_newsletter_url_v8';
+    const STORAGE_KEY_GH_REPO   = 'heatherside_github_repo_v8';
+    const STORAGE_KEY_GH_PAT    = 'heatherside_github_pat_v8';
 
     const DEFAULT_INFANT_URL    = 'https://www.heathersideinfantschool.co.uk/calendar/?calid=1&pid=6&viewid=1';
     const JUNIOR_SWAY_HUB_URL   = 'https://www.heatherside-jun.hants.sch.uk/page/?title=Newsletters+and+Whole+School+Events&pid=30';
@@ -1513,24 +1554,108 @@ jobs:
       if (newlyQueued > 0) {
         headline.textContent = `Found ${newlyQueued} new event${newlyQueued === 1 ? '' : 's'} — review below`;
       } else if (repoReached) {
-        headline.textContent = 'Up to date with latest Gemini feed';
+        headline.textContent = 'Feed loaded — click "Run Live Check Now" to query live sites via Gemini';
       } else {
-        headline.textContent = 'Ready — paste an email or Sway snippet below';
+        headline.textContent = 'Ready — configure GitHub Trigger or paste text below';
       }
     }
 
-    async function runAutomatedFetch() {
-      const btn = document.getElementById('syncEventsBtn');
-      const spinner = document.getElementById('syncSpinnerIcon');
-      const label = document.getElementById('syncBtnLabel');
+    function detectDefaultGithubRepo() {
+      const saved = localStorage.getItem(STORAGE_KEY_GH_REPO);
+      if (saved) return saved;
+      const host = window.location.hostname;
+      if (host.endsWith('.github.io')) {
+        const owner = host.replace('.github.io', '');
+        const seg = window.location.pathname.split('/').filter(Boolean)[0];
+        if (owner && seg) return `${owner}/${seg}`;
+      }
+      return '';
+    }
 
-      btn.disabled = true;
-      spinner.classList.add('animate-spin');
-      label.textContent = 'Syncing...';
+    async function triggerLiveGithubWorkflow() {
+      const repo = (localStorage.getItem(STORAGE_KEY_GH_REPO) || detectDefaultGithubRepo()).trim();
+      const pat = (localStorage.getItem(STORAGE_KEY_GH_PAT) || '').trim();
 
-      resetSyncProgressUI();
-      openSyncReviewModal(false);
+      if (!repo || !pat) {
+        document.getElementById('githubTokenDrawer').classList.remove('hidden');
+        document.getElementById('ghRepoInput').value = repo;
+        appendSyncStep('warn', 'Enter your GitHub owner/repo and Fine-Grained PAT above to trigger live checks on demand.');
+        return;
+      }
 
+      const triggerBtn = document.getElementById('triggerGithubRunBtn');
+      const dot = document.getElementById('syncProgressDot');
+      const headline = document.getElementById('syncProgressHeadline');
+
+      triggerBtn.disabled = true;
+      triggerBtn.textContent = 'Running...';
+      dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      headline.textContent = 'Dispatching live Gemini check on GitHub Actions...';
+
+      const headers = {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': `Bearer ${pat}`,
+        'X-GitHub-Api-Version': '2022-11-28',
+        'Content-Type': 'application/json'
+      };
+
+      try {
+        appendSyncStep('running', `Dispatching workflow daily-scrape.yml on ${repo}...`);
+        const dispatchRes = await fetch(
+          `https://api.github.com/repos/${repo}/actions/workflows/daily-scrape.yml/dispatches`,
+          { method: 'POST', headers, body: JSON.stringify({ ref: 'main' }) }
+        );
+
+        if (!dispatchRes.ok) {
+          const errBody = await dispatchRes.text();
+          throw new Error(`GitHub API HTTP ${dispatchRes.status}: ${errBody.slice(0, 140)}`);
+        }
+
+        appendSyncStep('ok', 'Workflow triggered! Waiting for GitHub runner to query Gemini & update events.json...');
+
+        let completed = false;
+        for (let attempt = 1; attempt <= 12; attempt++) {
+          await new Promise(r => setTimeout(r, 5000));
+          const runsRes = await fetch(
+            `https://api.github.com/repos/${repo}/actions/workflows/daily-scrape.yml/runs?per_page=1`,
+            { headers }
+          );
+          if (runsRes.ok) {
+            const runsData = await runsRes.json();
+            const latestRun = runsData.workflow_runs && runsData.workflow_runs[0];
+            if (latestRun) {
+              if (latestRun.status === 'completed') {
+                completed = true;
+                if (latestRun.conclusion === 'success') {
+                  appendSyncStep('ok', 'GitHub Action finished! Waiting 3s for GitHub Pages to publish updated events.json...');
+                  await new Promise(r => setTimeout(r, 3000));
+                } else {
+                  appendSyncStep('warn', `GitHub Action finished with status: ${latestRun.conclusion}. Check Actions tab logs.`);
+                }
+                break;
+              } else {
+                appendSyncStep('info', `Check #${attempt}: GitHub runner status is "${latestRun.status}"...`);
+              }
+            }
+          }
+        }
+
+        if (!completed) {
+          appendSyncStep('info', 'Workflow is still running in the background — click Sync Live & Import again in ~15 seconds.');
+        }
+
+        await pullEventsJsonIntoReview();
+      } catch (err) {
+        appendSyncStep('warn', `Could not trigger GitHub Action: ${err.message}`);
+        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+        headline.textContent = 'Live trigger failed — check repo/token settings';
+      } finally {
+        triggerBtn.disabled = false;
+        triggerBtn.textContent = 'Run Live Check Now';
+      }
+    }
+
+    async function pullEventsJsonIntoReview() {
       const existingSignatures = new Set([
         ...state.events.map(getEventSignature),
         ...state.archivedSignatures,
@@ -1575,7 +1700,7 @@ jobs:
           appendSyncStep('ok', `Loaded ./events.json${updatedAt} — ${repoCount} new event${repoCount === 1 ? '' : 's'} queued for review.`);
           renderFetchedCandidates();
         } else {
-          appendSyncStep('info', 'No ./events.json file found yet — trigger "Daily Heatherside School Scraper" in your GitHub Actions tab.');
+          appendSyncStep('info', 'No ./events.json file found yet — click "Run Live Check Now" or run the workflow in GitHub Actions.');
         }
       } catch (_) {
         appendSyncStep('info', 'Running in local preview without ./events.json — paste any email or Sway text below to extract events.');
@@ -1583,6 +1708,21 @@ jobs:
 
       finishSyncProgressUI(newlyQueued, repoReached);
       openSyncReviewModal(repoReached);
+    }
+
+    async function runAutomatedFetch() {
+      const btn = document.getElementById('syncEventsBtn');
+      const spinner = document.getElementById('syncSpinnerIcon');
+      const label = document.getElementById('syncBtnLabel');
+
+      btn.disabled = true;
+      spinner.classList.add('animate-spin');
+      label.textContent = 'Syncing...';
+
+      resetSyncProgressUI();
+      openSyncReviewModal(false);
+
+      await pullEventsJsonIntoReview();
 
       btn.disabled = false;
       spinner.classList.remove('animate-spin');
@@ -1910,6 +2050,33 @@ jobs:
 
       // Automated Sync & Import Button
       document.getElementById('syncEventsBtn').addEventListener('click', runAutomatedFetch);
+
+      // On-Demand GitHub Action Live Check Controls
+      document.getElementById('triggerGithubRunBtn').addEventListener('click', triggerLiveGithubWorkflow);
+      document.getElementById('toggleGithubTokenBtn').addEventListener('click', () => {
+        const drawer = document.getElementById('githubTokenDrawer');
+        drawer.classList.toggle('hidden');
+        document.getElementById('ghRepoInput').value = detectDefaultGithubRepo();
+        document.getElementById('ghPatInput').value = localStorage.getItem(STORAGE_KEY_GH_PAT) || '';
+      });
+      document.getElementById('saveGhPatBtn').addEventListener('click', () => {
+        const repo = document.getElementById('ghRepoInput').value.trim();
+        const pat = document.getElementById('ghPatInput').value.trim();
+        if (!repo || !pat) {
+          showToast('Enter both owner/repo and your GitHub PAT');
+          return;
+        }
+        localStorage.setItem(STORAGE_KEY_GH_REPO, repo);
+        localStorage.setItem(STORAGE_KEY_GH_PAT, pat);
+        document.getElementById('githubTokenDrawer').classList.add('hidden');
+        triggerLiveGithubWorkflow();
+      });
+      document.getElementById('clearGhPatBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY_GH_REPO);
+        localStorage.removeItem(STORAGE_KEY_GH_PAT);
+        document.getElementById('ghPatInput').value = '';
+        showToast('Cleared saved GitHub trigger settings');
+      });
 
       // Parse pasted email/newsletter text into review candidates
       document.getElementById('parsePastedBtn').addEventListener('click', () => {
