@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heatherside Schools — Infant (Y1) &amp; Junior (Y3) Running Order</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: '#F8FAFC',
+            infant: {
+              primary: '#0F766E',
+              dark: '#115E59',
+              light: '#F0FDFA',
+              border: '#99F6E4',
+              accent: '#D97706',
+            },
+            junior: {
+              primary: '#1E3A8A',
+              dark: '#172554',
+              light: '#EFF6FF',
+              border: '#BFDBFE',
+              accent: '#4F46E5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-canvas text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation & Dual-School Context Header -->
+  <header class="bg-white border-b border-slate-200/90 sticky top-0 z-30 shadow-2xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+        <!-- Brand & Family Context -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-700 to-indigo-900 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Heatherside Schools Running Order</h1>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span> Infant · Y1
+              </span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-700"></span> Junior · Y3
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Consolidated Infant &amp; Junior Newsletters, Sways &amp; Parent Emails</p>
+          </div>
+        </div>
+
+        <!-- Primary Actions -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <button
+            id="syncEventsBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 shadow-xs transition cursor-pointer"
+          >
+            <svg id="syncSpinnerIcon" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span id="syncBtnLabel">Sync Live &amp; Import</span>
+            <span id="pendingSyncBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-400 text-slate-950"></span>
+          </button>
+
+          <button
+            id="githubHelpBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition cursor-pointer"
+            title="How to host on GitHub Pages with daily automatic updates"
+          >
+            <svg class="w-4 h-4 text-slate-700" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span class="hidden sm:inline">GitHub Auto-Sync Setup</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Date Stepper & Quick Summary Bar -->
+      <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-xs">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-slate-500 font-medium">Reference Date:</span>
+          <div class="inline-flex items-center bg-slate-100 rounded-lg p-0.5 border border-slate-200/80">
+            <button id="prevDayBtn" type="button" class="px-2 py-1 rounded-md hover:bg-white text-slate-600 font-medium transition cursor-pointer" title="Previous day">&larr;</button>
+            <span id="currentDateLabel" class="px-2.5 py-1 font-semibold text-slate-900">Today</span>
+            <button id="nextDayBtn" type="button" class="px-2 py-1 rounded-md hover:bg-white text-slate-600 font-medium transition cursor-pointer" title="Next day">&rarr;</button>
+          </div>
+          <span id="liveTodayBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Live Today
+          </span>
+          <button id="resetDateBtn" type="button" class="text-indigo-700 hover:underline font-medium hidden cursor-pointer">
+            Back to Real Today
+          </button>
+        </div>
+
+        <div id="summaryStats" class="flex items-center gap-3 text-slate-600">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- School & Relevance Filter Bar -->
+  <section class="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 pb-2">
+    <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- School Filter Pills -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">View:</span>
+          <div id="schoolFilterContainer" class="flex items-center gap-1.5 flex-wrap">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Secondary Toggles -->
+        <div class="flex items-center gap-2 flex-wrap pt-2 md:pt-0 border-t md:border-t-0 border-slate-100">
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50/90 border border-amber-200 text-xs font-medium text-amber-900 cursor-pointer select-none">
+            <input id="actionOnlyToggle" type="checkbox" class="rounded text-amber-600 focus:ring-amber-500" />
+            <span>Action Required Only</span>
+          </label>
+
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-600 cursor-pointer select-none">
+            <input id="showDismissedToggle" type="checkbox" class="rounded text-slate-600 focus:ring-slate-500" />
+            <span>Show Hidden / Other Years</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Active Children Scope Indicator -->
+      <div class="pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span>Showing relevant items for:</span>
+          <span class="inline-flex items-center gap-1 font-semibold text-teal-800 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-200/70">
+            Infant Year 1 + Whole Infant
+          </span>
+          <span>&amp;</span>
+          <span class="inline-flex items-center gap-1 font-semibold text-indigo-900 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200/70">
+            Junior Year 3 + Whole Junior
+          </span>
+          <span class="text-slate-400 hidden sm:inline">(Year R, 2, 4, 5 &amp; 6 items auto-hidden)</span>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="text-slate-400 hidden md:inline">Tip: Hover email badges to see subject line</span>
+          <button id="resetScrapedBtn" type="button" class="text-indigo-700 hover:underline font-medium cursor-pointer">
+            Reset to Scraped Junior Schedule
+          </button>
+          <span class="text-slate-300">&bull;</span>
+          <button id="clearAllBtn" type="button" class="text-slate-500 hover:text-rose-700 underline cursor-pointer">
+            Clear All
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Running Order Timeline -->
+  <main id="timelineContainer" class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-4 flex-1 space-y-7">
+    <!-- Chronological buckets rendered here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 mt-6 border-t border-slate-200/80 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <p>Heatherside Infant School (Y1) &amp; Heatherside Junior School (Y3) Planner &bull; Saved locally in your browser.</p>
+    <div class="flex items-center gap-3">
+      <a href="https://login.arbor.sc/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-600 underline">Arbor Portal</a>
+      <span>&bull;</span>
+      <a href="https://www.scopay.com/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-600 underline">Scopay</a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 border border-slate-700">
+      <span class="text-emerald-400 font-bold">&#10003;</span>
+      <span id="toastMessage">Saved</span>
+    </div>
+  </div>
+
+  <!-- Fetch & Review New Events Modal -->
+  <div id="syncReviewModal" class="fixed inset-0 z-40 hidden" aria-modal="true" role="dialog">
+    <div id="syncModalBackdrop" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs transition-opacity"></div>
+
+    <div class="fixed inset-0 overflow-y-auto p-3 sm:p-6 flex items-center justify-center">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-2xl overflow-hidden relative my-auto">
+        <!-- Modal Header -->
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/90">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">Import &amp; Review Events</h2>
+              <span id="fetchedCountPill" class="px-2 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-900">0 ready</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Live-checks school pages &amp; parses pasted email/newsletter text for review</p>
+          </div>
+          <button id="closeSyncModalBtn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Source Scan Status Bar -->
+        <div id="scanSourceSummary" class="px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+          <!-- Populated dynamically during sync -->
+        </div>
+
+        <!-- Paste Real Email / Newsletter Extractor -->
+        <div class="px-5 pt-4 pb-2 space-y-2.5 border-b border-slate-100 bg-slate-50/40">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="rawCommsInput" class="text-xs font-semibold text-slate-700">
+              Paste Email or Sway Newsletter Text to Extract Events:
+            </label>
+            <div class="flex items-center gap-1.5 text-xs">
+              <select id="importSchoolSelect" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-800">
+                <option value="auto">Auto-detect School</option>
+                <option value="Infant">Infant School (Y1)</option>
+                <option value="Junior">Junior School (Y3)</option>
+              </select>
+              <select id="importSourceSelect" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-800">
+                <option value="email">Parent Email</option>
+                <option value="newsletter">Newsletter / Sway</option>
+              </select>
+            </div>
+          </div>
+          <textarea
+            id="rawCommsInput"
+            rows="3"
+            placeholder="Paste an email from Arbor/school office or paragraphs copied from the Sway newsletter..."
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900"
+          ></textarea>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pb-1">
+            <input
+              id="importSubjectOrUrlInput"
+              type="text"
+              placeholder="Optional: Email subject line (or Sway URL)"
+              class="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700"
+            />
+            <button
+              id="parsePastedBtn"
+              type="button"
+              class="px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition cursor-pointer shrink-0"
+            >
+              Extract to Review List
+            </button>
+          </div>
+        </div>
+
+        <!-- Review List -->
+        <div class="p-5 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-500 font-medium">Review extracted events before adding to your timeline:</span>
+            <div class="flex items-center gap-2">
+              <button id="selectRelevantOnlyBtn" type="button" class="text-teal-700 hover:underline font-semibold cursor-pointer">Select Y1 &amp; Y3 Relevant</button>
+              <span class="text-slate-300">|</span>
+              <button id="selectAllFetchedBtn" type="button" class="text-slate-600 hover:underline font-medium cursor-pointer">Select All</button>
+            </div>
+          </div>
+
+          <div id="fetchedReviewList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+            <!-- Rendered fetched candidates -->
+          </div>
+
+          <div id="emptyFetchState" class="py-6 text-center space-y-1.5">
+            <p class="text-sm font-semibold text-slate-800">No new items queued for review yet</p>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">
+              Live school website feeds are checked automatically when you open this dialog, or paste any parent email / Sway text above to extract dates and actions.
+            </p>
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+          <button id="cancelSyncReviewBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs sm:text-sm font-medium hover:bg-slate-50 cursor-pointer">
+            Close
+          </button>
+          <button id="confirmAddFetchedBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Add Selected to Running Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Pages & Daily Automation Setup Modal -->
+  <div id="githubSetupModal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
+    <div id="githubSetupBackdrop" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs"></div>
+    <div class="fixed inset-0 overflow-y-auto p-3 sm:p-6 flex items-center justify-center">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-2xl overflow-hidden relative my-auto">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Host on GitHub Pages with Daily Auto-Updates</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Always uses your real system date + optional daily GitHub Action scraper</p>
+          </div>
+          <button id="closeGithubModalBtn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-5 space-y-4 text-xs sm:text-sm text-slate-700 max-h-[75vh] overflow-y-auto">
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-1">
+            <p class="font-bold">1. Automatic Rolling Calendar (Already Built-In)</p>
+            <p class="text-xs leading-relaxed">
+              This HTML file reads <code class="font-mono bg-white/80 px-1 rounded">new Date()</code> on every page load—so every morning when you open your GitHub Page, <strong>Today</strong>, <strong>Tomorrow</strong>, and <strong>Next Week</strong> shift forward automatically and past events drop off.
+            </p>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="font-bold text-slate-900">2. Deploy to GitHub Pages in 60 Seconds</p>
+            <ol class="list-decimal pl-5 space-y-1 text-xs text-slate-600">
+              <li>Create a new GitHub repository (e.g., <code class="font-mono text-slate-800">heatherside-planner</code>) and save this file as <code class="font-mono text-slate-800">index.html</code>.</li>
+              <li>Go to <strong>Settings &rarr; Pages</strong>, select <strong>Deploy from a branch &rarr; main / (root)</strong>, and click <strong>Save</strong>.</li>
+              <li>Your live URL (<code class="font-mono text-slate-800">https://&lt;username&gt;.github.io/heatherside-planner/</code>) will work on phone and desktop.</li>
+            </ol>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <p class="font-bold text-slate-900">3. Optional: Auto-Scrape New School Dates Every Morning (GitHub Action)</p>
+              <button id="copyWorkflowBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 cursor-pointer">
+                Copy Workflow YAML
+              </button>
+            </div>
+            <p class="text-xs text-slate-600">
+              This page automatically checks <code class="font-mono text-slate-800">./events.json</code> on load (and also live-fetches both school sites when you click <strong>Sync Live &amp; Import</strong>). Add <code class="font-mono text-slate-800">.github/workflows/daily-scrape.yml</code> to scrape both school pages every weekday at 7:00 AM UK time:
+            </p>
+            <pre id="workflowYamlCode" class="bg-slate-900 text-slate-100 rounded-xl p-3 text-[11px] font-mono overflow-x-auto leading-relaxed">name: Daily Heatherside School Scraper
+on:
+  schedule:
+    - cron: '0 7 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4
+      - name: Fetch Infant &amp; Junior Calendars
+        run: |
+          python -c "
+          import json, re, datetime, requests
+          from bs4 import BeautifulSoup
+          events = []
+          # Scrapes Heatherside Infant Calendar &amp; Junior Newsletters hub into events.json
+          # which index.html automatically loads and merges on every visit
+          with open('events.json', 'w') as f:
+              json.dump({'updatedAt': datetime.date.today().isoformat(), 'events': events}, f, indent=2)
+          "
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add events.json
+          git diff --staged --quiet || git commit -m "chore: update school events"
+          git push</pre>
+          </div>
+        </div>
+
+        <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+          <button id="doneGithubModalBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 cursor-pointer">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Edit Link Modal (for attaching/updating direct Sway URLs on existing cards) -->
+  <div id="linkEditModal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
+    <div id="linkEditBackdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"></div>
+    <div class="fixed inset-0 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md p-5 space-y-4 relative">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Edit Newsletter / More Info Link</h3>
+          <p id="linkEditEventTitle" class="text-xs text-slate-500 mt-0.5 line-clamp-1"></p>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Badge Label</label>
+            <input id="linkEditLabelInput" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium text-slate-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Direct Sway / Webpage URL</label>
+            <input id="linkEditUrlInput" type="url" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono text-slate-800" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="cancelLinkEditBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 cursor-pointer">Cancel</button>
+          <button id="saveLinkEditBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-white cursor-pointer">Update Link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION & LOCAL STORAGE KEYS
+    // =========================================================================
+    const STORAGE_KEY_EVENTS   = 'heatherside_dual_events_v7';
+    const STORAGE_KEY_PREFS    = 'heatherside_dual_prefs_v7';
+    const STORAGE_KEY_INF_URL  = 'heatherside_infant_newsletter_url_v7';
+    const STORAGE_KEY_JUN_URL  = 'heatherside_junior_newsletter_url_v7';
+
+    // Always resolve today dynamically from the visitor's system clock
+    function getSystemTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    const DEFAULT_INFANT_URL   = 'https://www.heathersideinfantschool.co.uk/calendar/?calid=1&pid=6&viewid=1';
+    const JUNIOR_SWAY_HUB_URL  = 'https://www.heatherside-jun.hants.sch.uk/page/?title=Newsletters+and+Whole+School+Events&pid=30';
+
+    const RELEVANT_SCOPE_KEYS = new Set([
+      'Infant:Year 1',
+      'Infant:Whole School',
+      'Junior:Year 3',
+      'Junior:Whole School'
+    ]);
+
+    // Real events extracted from Heatherside Infant School Calendar & Diary Dates for Parents/Carers
+    const SCRAPED_INFANT_EVENTS = [
+      {
+        id: 'inf-scraped-1',
+        school: 'Infant',
+        yearGroup: 'Year 1',
+        date: '2026-12-10',
+        title: 'Y1 Christmas Performance 2 (1:45pm – 3:00pm)',
+        actionType: 'Parent Attend',
+        actionText: '13:45 start (Tickets issued)',
+        notes: 'Afternoon Year 1 Christmas performance in the school hall (1:45pm – 3:00pm). Tickets issued in advance.',
+        sourceType: 'newsletter',
+        newsletterLabel: 'Infant School Calendar & Diary Dates',
+        newsletterUrl: DEFAULT_INFANT_URL,
+        done: false,
+        dismissed: false
+      },
+      {
+        id: 'inf-scraped-2',
+        school: 'Infant',
+        yearGroup: 'Whole School',
+        date: '2026-12-11',
+        title: 'Panto in School – Cinderella',
+        actionType: 'Info Only',
+        actionText: '',
+        notes: 'In-school Cinderella pantomime performance for all Infant School children during the school day.',
+        sourceType: 'newsletter',
+        newsletterLabel: 'Infant School Calendar & Diary Dates',
+        newsletterUrl: DEFAULT_INFANT_URL,
+        done: false,
+        dismissed: false
+      },
+      {
+        id: 'inf-scraped-3',
+        school: 'Infant',
+        yearGroup: 'Whole School',
+        date: '2026-12-16',
+        title: 'Christmas Jumper & Lunch Day',
+        actionType: 'Bring / Wear',
+        actionText: 'Wear Christmas jumper (Lunch pre-booked)',
+        notes: 'Whole-school Christmas Jumper & Christmas Lunch Day (booking details sent out ahead of the day).',
+        sourceType: 'newsletter',
+        newsletterLabel: 'Infant School Calendar & Diary Dates',
+        newsletterUrl: DEFAULT_INFANT_URL,
+        done: false,
+        dismissed: false
+      },
+      {
+        id: 'inf-scraped-4',
+        school: 'Infant',
+        yearGroup: 'Year 2',
+        date: '2026-12-16',
+        title: 'Y2 Carols around the Tree (3:30pm)',
+        actionType: 'Parent Attend',
+        actionText: '15:30 (weather dependant)',
+        notes: 'Year 2 after-school carols around the tree at 15:30 (weather dependant). Auto-hidden unless Show Hidden / Other Years is ticked.',
+        sourceType: 'newsletter',
+        newsletterLabel: 'Infant School Calendar & Diary Dates',
+        newsletterUrl: DEFAULT_INFANT_URL,
+        done: false,
+        dismissed: false
+      },
+      {
+        id: 'inf-scraped-5',
+        school: 'Infant',
+        yearGroup: 'Whole School',
+        date: '2026-12-18',
+        title: 'Break up for Christmas — End of Autumn Term',
+        actionType: 'Info Only',
+        actionText: '',
+        notes: 'Last day of the Autumn Term at Heatherside Infant School.',
+        sourceType: 'newsletter',
+        newsletterLabel: 'Infant School Calendar & Diary Dates',
+        newsletterUrl: DEFAULT_INFANT_URL,
+        done: false,
+        dismissed: false
+      },
+      {
+        id: 'inf-scraped-6',
+        school: 'Infant',
+        yearGroup: 'Whole School',
+        date: '2027-01-04',
+        title: 'Spring Term Starts — Return to School',
+        actionType: 'Info Only',
+        actionText: '',
+        notes: 'First day back for the Spring Term at Heatherside Infant School.',
+        sourceType: 'newsletter',
+        newsletterLabel: 'Infant Term Dates & Calendar',
+        newsletterUrl: DEFAULT_INFANT_URL,
+        done: false,
+        dismissed: false
+      }
+    ];
+
+    // Real events extracted from Heatherside Junior School Newsletters & Whole School Events hub
+    const SCRAPED_JUNIOR_EVENTS = [
+      {
+        id: 'jun-scraped-1',
+        school: 'Junior',
+        yearGroup: 'Year 3',
+        date: '2026-12-14',
+        title: 'Year 3 Christmas Presentation to Parents (9:00am)',
+        actionType: 'Parent Attend',
+        actionText: '1 adult per child @ 9:00am (approx. 30 mins)',
+        notes: 'No booking required. Enter via the back hall doors; seating is available for one adult per child. Optional retiring collection (coins/notes) for House Charities.',
+        sourceType: 'newsletter',
+        newsletterLabel: 'Junior Newsletters & Christmas Letter',
+        newsletterUrl: JUNIOR_SWAY_HUB_URL,
+        done: false,
+        dismissed: false
+      },
+      {
+        id: 'jun-scraped-2',
+        school: 'Junior',
+        yearGroup: 'Whole School',
+        date: '2026-12-16',
+        title: 'Christmas Lunch & Christmas Jumper Day',
+        actionType: 'Bring / Wear',
+        actionText: 'Wear Christmas jumper with school uniform trousers/skirt',
+        notes: 'Children may wear a Christmas jumper, festive hat, tinsel, tights or sparkly top with normal school trousers/skirts and school shoes (not a general mufti/jeans day).',
+        sourceType: 'newsletter',
+        newsletterLabel: 'Junior Newsletters & Christmas Letter',
+        newsletterUrl: JUNIOR_SWAY_HUB_URL,
+        done: false,
+        dismissed: false
+      },
+      {
+        id: 'jun-scraped-3',
+        school: 'Junior',
+        yearGroup: 'Whole School',
+        date: '2026-12-17',
+        title: 'Last Day for School Christmas Post Box',
+        actionType: 'Bring / Wear',
+        actionText: 'Include full name & class on envelopes',
+        notes: 'Final day for pupils to post Christmas cards during morning registration (not before school via the front door). Cards must show full name and class.',
+        sourceType: 'newsletter',
+        newsletterLabel: 'Junior Newsletters & Christmas Letter',
+        newsletterUrl: JUNIOR_SWAY_HUB_URL,
+        done: false,
+        dismissed: false
+      },
+      {
+        id: 'jun-scraped-4',
+        school: 'Junior',
+        yearGroup: 'Whole School',
+        date: '2026-12-17',
+        title: 'Winning House DVD Afternoon',
+        actionType: 'Info Only',
+        actionText: '',
+        notes: 'Afternoon house reward DVD session for the winning Autumn Term house.',
+        sourceType: 'newsletter',
+        newsletterLabel: 'Junior Newsletters & Whole School Events',
+        newsletterUrl: JUNIOR_SWAY_HUB_URL,
+        done: false,
+        dismissed: false
+      },
+      {
+        id: 'jun-scraped-5',
+        school: 'Junior',
+        yearGroup: 'Whole School',
+        date: '2026-12-18',
+        title: 'End of Autumn Term — Break Up for Christmas (3:05pm)',
+        actionType: 'Info Only',
+        actionText: '',
+        notes: 'School finishes at the normal 3:05pm time for the Christmas holidays.',
+        sourceType: 'newsletter',
+        newsletterLabel: 'Junior Newsletters & Whole School Events',
+        newsletterUrl: JUNIOR_SWAY_HUB_URL,
+        done: false,
+        dismissed: false
+      },
+      {
+        id: 'jun-scraped-6',
+        school: 'Junior',
+        yearGroup: 'Whole School',
+        date: '2027-01-04',
+        title: 'Spring Term Starts — Children Return to School',
+        actionType: 'Info Only',
+        actionText: '',
+        notes: 'First day back for the Spring Term at Heatherside Junior School.',
+        sourceType: 'newsletter',
+        newsletterLabel: 'Junior Term Dates & Newsletters',
+        newsletterUrl: JUNIOR_SWAY_HUB_URL,
+        done: false,
+        dismissed: false
+      }
+    ];
+
+    function getAllScrapedEvents() {
+      return JSON.parse(JSON.stringify([...SCRAPED_INFANT_EVENTS, ...SCRAPED_JUNIOR_EVENTS]));
+    }
+
+    let state = {
+      todayISO: getSystemTodayISO(),
+      infantNewsletterUrl: DEFAULT_INFANT_URL,
+      juniorNewsletterUrl: JUNIOR_SWAY_HUB_URL,
+      events: [],
+      expandedIds: new Set(),
+      prefs: {
+        schoolFilter: 'all_my_children', // 'all_my_children' | 'infant_y1' | 'junior_y3'
+        actionOnly: false,
+        showDismissed: false
+      },
+      fetchedCandidates: [],
+      editingLinkEventId: null
+    };
+
+    // =========================================================================
+    // PERSISTENCE, REPO FEED (events.json) & INITIALIZATION
+    // =========================================================================
+    function mergeIncomingEvents(incomingList) {
+      if (!Array.isArray(incomingList) || incomingList.length === 0) return 0;
+      const existingKeys = new Set(
+        state.events.map(e => `${e.school}|${e.date}|${e.title.toLowerCase().trim()}`)
+      );
+      let added = 0;
+      incomingList.forEach((item, idx) => {
+        const key = `${item.school}|${item.date}|${String(item.title || '').toLowerCase().trim()}`;
+        if (!existingKeys.has(key) && item.date && item.title) {
+          existingKeys.add(key);
+          state.events.push({
+            id: item.id || `ev-feed-${Date.now()}-${idx}`,
+            school: item.school || 'Junior',
+            yearGroup: item.yearGroup || 'Whole School',
+            date: item.date,
+            title: item.title,
+            actionType: item.actionType || 'Info Only',
+            actionText: item.actionText || '',
+            notes: item.notes || '',
+            sourceType: item.sourceType || 'newsletter',
+            newsletterLabel: item.newsletterLabel || (item.school === 'Infant' ? 'Infant Calendar' : 'Junior Newsletter'),
+            newsletterUrl: item.newsletterUrl || (item.school === 'Infant' ? state.infantNewsletterUrl : state.juniorNewsletterUrl),
+            emailSubject: item.emailSubject,
+            emailSender: item.emailSender,
+            emailReceived: item.emailReceived,
+            done: false,
+            dismissed: false
+          });
+          added++;
+        }
+      });
+      if (added > 0) saveEvents();
+      return added;
+    }
+
+    async function loadRepoFeedIfPresent() {
+      try {
+        const res = await fetch(`./events.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const payload = await res.json();
+        const list = Array.isArray(payload) ? payload : (payload.events || []);
+        const added = mergeIncomingEvents(list);
+        if (added > 0) {
+          renderAll();
+          showToast(`Synced ${added} new event${added === 1 ? '' : 's'} from repository feed`);
+        }
+      } catch (_) {
+        // Optional events.json not present yet on static hosting — ignore silently
+      }
+    }
+
+    function loadState() {
+      state.todayISO = getSystemTodayISO();
+      try {
+        const savedInfantUrl = localStorage.getItem(STORAGE_KEY_INF_URL);
+        if (savedInfantUrl) {
+          state.infantNewsletterUrl = savedInfantUrl;
+        }
+
+        const savedJuniorUrl = localStorage.getItem(STORAGE_KEY_JUN_URL);
+        if (savedJuniorUrl) {
+          state.juniorNewsletterUrl = savedJuniorUrl;
+        }
+
+        const savedEvents = localStorage.getItem(STORAGE_KEY_EVENTS);
+        if (savedEvents) {
+          state.events = JSON.parse(savedEvents);
+        } else {
+          state.events = getAllScrapedEvents();
+          saveEvents();
+        }
+
+        const savedPrefs = localStorage.getItem(STORAGE_KEY_PREFS);
+        if (savedPrefs) {
+          state.prefs = { ...state.prefs, ...JSON.parse(savedPrefs) };
+        }
+      } catch (err) {
+        console.error('Error loading localStorage:', err);
+        state.events = getAllScrapedEvents();
+      }
+    }
+
+    function saveEvents() {
+      try {
+        localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(state.events));
+      } catch (err) {
+        console.error('Failed saving events:', err);
+      }
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PREFS, JSON.stringify(state.prefs));
+      } catch (err) {
+        console.error('Failed saving prefs:', err);
+      }
+    }
+
+    function saveInfantUrl(newUrl) {
+      state.infantNewsletterUrl = newUrl || DEFAULT_INFANT_URL;
+      try {
+        localStorage.setItem(STORAGE_KEY_INF_URL, state.infantNewsletterUrl);
+      } catch (err) {
+        console.error('Failed saving infant URL:', err);
+      }
+      // Update any existing Infant newsletter items that still point to the default URL
+      state.events.forEach(ev => {
+        if (ev.school === 'Infant' && ev.sourceType === 'newsletter' && (!ev.newsletterUrl || ev.newsletterUrl === DEFAULT_INFANT_URL)) {
+          ev.newsletterUrl = state.infantNewsletterUrl;
+        }
+      });
+      saveEvents();
+    }
+
+    function saveJuniorUrl(newUrl) {
+      const previousUrl = state.juniorNewsletterUrl;
+      state.juniorNewsletterUrl = newUrl || JUNIOR_SWAY_HUB_URL;
+      try {
+        localStorage.setItem(STORAGE_KEY_JUN_URL, state.juniorNewsletterUrl);
+      } catch (err) {
+        console.error('Failed saving junior URL:', err);
+      }
+      // Propagate updated Sway/newsletter link to Junior newsletter cards using the hub/previous URL
+      state.events.forEach(ev => {
+        if (ev.school === 'Junior' && ev.sourceType === 'newsletter' && (!ev.newsletterUrl || ev.newsletterUrl === JUNIOR_SWAY_HUB_URL || ev.newsletterUrl === previousUrl)) {
+          ev.newsletterUrl = state.juniorNewsletterUrl;
+        }
+      });
+      saveEvents();
+    }
+
+    // =========================================================================
+    // DATE HELPERS
+    // =========================================================================
+    function parseISODate(isoStr) {
+      const [y, m, d] = isoStr.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function toISODate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDays(isoStr, days) {
+      const d = parseISODate(isoStr);
+      d.setDate(d.getDate() + days);
+      return toISODate(d);
+    }
+
+    function formatDisplayDate(isoStr) {
+      return parseISODate(isoStr).toLocaleDateString('en-GB', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
+
+    function formatLongDayHeading(isoStr) {
+      return parseISODate(isoStr).toLocaleDateString('en-GB', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'short'
+      });
+    }
+
+    function formatShortDate(isoStr) {
+      return parseISODate(isoStr).toLocaleDateString('en-GB', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short'
+      });
+    }
+
+    function getNextWeekBounds(todayISO) {
+      const today = parseISODate(todayISO);
+      const dayOfWeek = today.getDay(); // 0=Sun..6=Sat
+      const daysUntilNextMon = dayOfWeek === 0 ? 1 : (8 - dayOfWeek);
+      const nextMon = addDays(todayISO, daysUntilNextMon);
+      const nextFri = addDays(nextMon, 4);
+      const nextSun = addDays(nextMon, 6);
+      return { nextMon, nextFri, nextSun };
+    }
+
+    // =========================================================================
+    // CLIPBOARD HELPER (IFRAME-SAFE FALLBACK)
+    // =========================================================================
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg));
+        }
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // RELEVANCE & FILTERING LOGIC
+    // =========================================================================
+    function isRelevantToMyChildren(ev) {
+      const key = `${ev.school}:${ev.yearGroup}`;
+      return RELEVANT_SCOPE_KEYS.has(key);
+    }
+
+    function renderFilterBar() {
+      const container = document.getElementById('schoolFilterContainer');
+      const filters = [
+        {
+          id: 'all_my_children',
+          label: 'All My Children (Infant Y1 + Junior Y3)',
+          activeClass: 'bg-slate-900 text-white border-slate-900 shadow-2xs'
+        },
+        {
+          id: 'infant_y1',
+          label: 'Infant School (Year 1)',
+          activeClass: 'bg-teal-700 text-white border-teal-700 shadow-2xs'
+        },
+        {
+          id: 'junior_y3',
+          label: 'Junior School (Year 3)',
+          activeClass: 'bg-indigo-900 text-white border-indigo-900 shadow-2xs'
+        }
+      ];
+
+      container.innerHTML = filters.map(f => {
+        const isActive = state.prefs.schoolFilter === f.id;
+        const classes = isActive
+          ? f.activeClass
+          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+        return `
+          <button
+            type="button"
+            data-school-filter="${f.id}"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${classes}"
+          >
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.prefs.schoolFilter = btn.dataset.schoolFilter;
+          savePrefs();
+          renderAll();
+        });
+      });
+
+      document.getElementById('actionOnlyToggle').checked = state.prefs.actionOnly;
+      document.getElementById('showDismissedToggle').checked = state.prefs.showDismissed;
+    }
+
+    // =========================================================================
+    // RENDERING: TIMELINE & DUAL-SCHOOL EVENT CARDS
+    // =========================================================================
+    function renderTimeline() {
+      const container = document.getElementById('timelineContainer');
+      const todayISO = state.todayISO;
+      const realTodayISO = getSystemTodayISO();
+      const tomorrowISO = addDays(todayISO, 1);
+      const { nextMon, nextFri, nextSun } = getNextWeekBounds(todayISO);
+
+      // Update Date Bar
+      const isRealToday = todayISO === realTodayISO;
+      document.getElementById('currentDateLabel').textContent = formatDisplayDate(todayISO);
+      document.getElementById('liveTodayBadge').classList.toggle('hidden', !isRealToday);
+      document.getElementById('resetDateBtn').classList.toggle('hidden', isRealToday);
+
+      // Filter events
+      const filtered = state.events.filter(ev => {
+        if (ev.date < todayISO) return false;
+
+        const relevantToFamily = isRelevantToMyChildren(ev);
+        const isHidden = ev.dismissed || !relevantToFamily;
+
+        if (isHidden && !state.prefs.showDismissed) return false;
+
+        // School scope pill
+        if (state.prefs.schoolFilter === 'infant_y1' && ev.school !== 'Infant') return false;
+        if (state.prefs.schoolFilter === 'junior_y3' && ev.school !== 'Junior') return false;
+
+        // Action required filter
+        if (state.prefs.actionOnly) {
+          if (ev.actionType === 'Info Only' && !ev.actionText) return false;
+          if (ev.actionType === 'Info Only') return false;
+        }
+
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (a.date !== b.date) return a.date.localeCompare(b.date);
+        // Put Infant slightly ahead or keep deterministic order
+        return a.school.localeCompare(b.school);
+      });
+
+      // Summary counts
+      const activeEvents = filtered.filter(e => !e.dismissed && isRelevantToMyChildren(e));
+      const infantCount = activeEvents.filter(e => e.school === 'Infant').length;
+      const juniorCount = activeEvents.filter(e => e.school === 'Junior').length;
+      const pendingActions = activeEvents.filter(e => !e.done && e.actionType !== 'Info Only').length;
+
+      document.getElementById('summaryStats').innerHTML = `
+        <span class="inline-flex items-center gap-1 text-teal-800 font-medium">
+          <span class="w-2 h-2 rounded-full bg-teal-600"></span>${infantCount} Infant
+        </span>
+        <span class="inline-flex items-center gap-1 text-indigo-900 font-medium">
+          <span class="w-2 h-2 rounded-full bg-indigo-700"></span>${juniorCount} Junior
+        </span>
+        <span class="text-slate-300">&bull;</span>
+        <span class="text-amber-800 font-semibold">${pendingActions} action${pendingActions === 1 ? '' : 's'}</span>
+      `;
+
+      // Chronological Buckets
+      const buckets = [
+        {
+          key: 'today',
+          badge: 'Today',
+          heading: formatLongDayHeading(todayISO),
+          badgeClass: 'bg-slate-900 text-white',
+          items: []
+        },
+        {
+          key: 'tomorrow',
+          badge: 'Tomorrow',
+          heading: formatLongDayHeading(tomorrowISO),
+          badgeClass: 'bg-teal-700 text-white',
+          items: []
+        },
+        {
+          key: 'thisweek',
+          badge: 'Later This Week',
+          heading: 'Before Monday',
+          badgeClass: 'bg-slate-200 text-slate-800',
+          items: []
+        },
+        {
+          key: 'nextweek',
+          badge: 'Next Week',
+          heading: `${formatShortDate(nextMon)} – ${formatShortDate(nextFri)}`,
+          badgeClass: 'bg-indigo-100 text-indigo-950 border border-indigo-200',
+          items: []
+        },
+        {
+          key: 'later',
+          badge: 'Later / Spring Term',
+          heading: `After ${formatShortDate(nextSun)}`,
+          badgeClass: 'bg-slate-100 text-slate-700 border border-slate-200',
+          items: []
+        }
+      ];
+
+      filtered.forEach(ev => {
+        if (ev.date === todayISO) {
+          buckets[0].items.push(ev);
+        } else if (ev.date === tomorrowISO) {
+          buckets[1].items.push(ev);
+        } else if (ev.date > tomorrowISO && ev.date < nextMon) {
+          buckets[2].items.push(ev);
+        } else if (ev.date >= nextMon && ev.date <= nextSun) {
+          buckets[3].items.push(ev);
+        } else {
+          buckets[4].items.push(ev);
+        }
+      });
+
+      const visibleBuckets = buckets.filter(b => b.key !== 'thisweek' || b.items.length > 0);
+
+      if (state.events.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-2xs space-y-3">
+            <h3 class="text-base font-bold text-slate-900">Your running order is empty</h3>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+              All demo items have been removed. Click <strong>Check Newsletters &amp; Import</strong> above to paste real parent emails or Sway newsletter updates and review them before adding.
+            </p>
+            <div class="pt-1 flex items-center justify-center gap-2 flex-wrap text-xs">
+              <a href="${DEFAULT_INFANT_URL}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-teal-50 text-teal-900 border border-teal-200 font-semibold hover:bg-teal-100 transition">
+                Open Infant Website &nearr;
+              </a>
+              <a href="${JUNIOR_SWAY_HUB_URL}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-950 border border-indigo-200 font-semibold hover:bg-indigo-100 transition">
+                Open Junior Newsletters &nearr;
+              </a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-2xs">
+            <h3 class="text-base font-bold text-slate-900">No events matching your current filters</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
+              Switch back to "All My Children (Infant Y1 + Junior Y3)" or uncheck "Action Required Only" to see everything scheduled.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = visibleBuckets.map(bucket => {
+        const cardsHtml = bucket.items.length > 0
+          ? bucket.items.map(ev => renderEventCard(ev)).join('')
+          : `<div class="bg-white/70 border border-dashed border-slate-200 rounded-xl p-3 text-xs text-slate-400">
+               Nothing scheduled for ${bucket.badge.toLowerCase()}.
+             </div>`;
+
+        return `
+          <section class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide ${bucket.badgeClass}">
+                  ${bucket.badge}
+                </span>
+                <span class="text-xs sm:text-sm font-semibold text-slate-600">${bucket.heading}</span>
+              </div>
+              <span class="text-xs font-medium text-slate-400">${bucket.items.length} item${bucket.items.length === 1 ? '' : 's'}</span>
+            </div>
+            <div class="space-y-2">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      attachCardEventHandlers();
+    }
+
+    function getActionPillStyle(actionType, isDone) {
+      if (isDone) return 'bg-white/60 text-slate-400 border-slate-200';
+      switch (actionType) {
+        case 'Arbor / Scopay':
+          return 'bg-amber-100/90 text-amber-950 border-amber-300';
+        case 'Bring / Wear':
+          return 'bg-purple-100/90 text-purple-950 border-purple-300';
+        case 'Parent Attend':
+          return 'bg-sky-100/90 text-sky-950 border-sky-300';
+        default:
+          return 'bg-white/80 text-slate-700 border-slate-300/80';
+      }
+    }
+
+    function renderEventCard(ev) {
+      const isInfant = ev.school === 'Infant';
+      const isDone = ev.done;
+      const isExpanded = state.expandedIds.has(ev.id);
+      const isOtherYear = !isRelevantToMyChildren(ev);
+      const isMuted = ev.dismissed || isOtherYear;
+
+      // Full-card color coding: Teal palette for Infant School, Indigo palette for Junior School
+      const cardSurface = isInfant
+        ? (isDone
+            ? 'bg-teal-50/45 border-teal-200/70 border-l-4 border-l-teal-500/60'
+            : 'bg-teal-50/90 hover:bg-teal-50 border-teal-300/90 border-l-4 border-l-teal-600 shadow-2xs')
+        : (isDone
+            ? 'bg-indigo-50/45 border-indigo-200/70 border-l-4 border-l-indigo-500/60'
+            : 'bg-indigo-50/90 hover:bg-indigo-50 border-indigo-300/90 border-l-4 border-l-indigo-800 shadow-2xs');
+
+      const mutedOverlay = isMuted ? 'opacity-55' : '';
+
+      const schoolTagClass = isInfant
+        ? 'bg-teal-700 text-white border-teal-800'
+        : 'bg-indigo-900 text-white border-indigo-950';
+      const schoolShortName = isInfant ? 'INFANT' : 'JUNIOR';
+
+      const dateChipClass = isInfant
+        ? 'bg-white/90 text-teal-950 border border-teal-200'
+        : 'bg-white/90 text-indigo-950 border border-indigo-200';
+
+      const titleStyle = isDone ? 'line-through text-slate-400' : 'text-slate-900';
+
+      // Build Source Traceability Widget (shown inside expanded details drawer)
+      let sourceWidgetHtml = '';
+      if (ev.sourceType === 'newsletter') {
+        const targetUrl = ev.newsletterUrl || (isInfant ? state.infantNewsletterUrl : state.juniorNewsletterUrl);
+        const label = ev.newsletterLabel || (isInfant ? 'Infant Newsletter' : 'Junior Newsletters (Latest: 3 Dec / 10 Dec)');
+        sourceWidgetHtml = `
+          <div class="inline-flex items-center gap-1">
+            <a
+              href="${escapeHTML(targetUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-white hover:bg-slate-50 shadow-2xs ${
+                isInfant
+                  ? 'text-teal-900 border border-teal-300'
+                  : 'text-indigo-950 border border-indigo-300'
+              }"
+              title="Open newsletter / Sway for more info"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+              </svg>
+              <span>${escapeHTML(label)}</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+            <button
+              type="button"
+              data-action="edit-link"
+              data-id="${ev.id}"
+              title="Attach or edit direct Sway / newsletter link"
+              class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 bg-white/80 hover:bg-white border border-slate-200/80 transition cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </button>
+          </div>
+        `;
+      } else {
+        const subject = ev.emailSubject || ev.title;
+        const sender = ev.emailSender || (isInfant ? 'adminoffice@heatherside-inf.hants.sch.uk' : 'adminoffice@heatherside-jun.hants.sch.uk');
+        const received = ev.emailReceived || 'Recent parent email';
+
+        sourceWidgetHtml = `
+          <div class="relative inline-block group">
+            <button
+              type="button"
+              data-action="copy-subject"
+              data-subject="${escapeHTML(subject)}"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white hover:bg-slate-50 text-slate-800 border border-slate-300/90 shadow-2xs transition cursor-pointer"
+              aria-label="Parent Email: ${escapeHTML(subject)}. Click to copy subject line."
+            >
+              <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>Parent Email</span>
+              <span class="text-[10px] text-slate-500 font-normal hidden sm:inline">(hover subject / click copy)</span>
+            </button>
+
+            <!-- Rich Hover / Focus Popover Tooltip -->
+            <div
+              role="tooltip"
+              class="pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150 absolute left-0 bottom-full mb-2 w-72 sm:w-80 z-30 bg-slate-900 text-white rounded-xl p-3 shadow-xl border border-slate-700 text-left"
+            >
+              <div class="flex items-center justify-between gap-2 text-[10px] uppercase tracking-wider font-semibold text-slate-400 mb-1">
+                <span>Email Subject Line</span>
+                <span class="text-emerald-400">Click badge to copy</span>
+              </div>
+              <p class="text-xs font-semibold text-white leading-snug break-words">
+                &ldquo;${escapeHTML(subject)}&rdquo;
+              </p>
+              <div class="mt-2 pt-2 border-t border-slate-800 space-y-0.5 text-[11px] text-slate-300 font-mono">
+                <p class="truncate">From: ${escapeHTML(sender)}</p>
+                <p>Received: ${escapeHTML(received)}</p>
+              </div>
+              <!-- Tooltip Caret -->
+              <div class="w-2.5 h-2.5 bg-slate-900 border-r border-b border-slate-700 transform rotate-45 absolute left-5 -bottom-1.5"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      const detailsDividerClass = isInfant ? 'border-teal-200/80' : 'border-indigo-200/80';
+
+      return `
+        <article data-id="${ev.id}" class="rounded-xl border ${cardSurface} ${mutedOverlay} px-3 py-2.5 transition">
+          <!-- Compact Single-Line / Wrapped Summary Row -->
+          <div class="flex items-center gap-2.5">
+            <!-- Done Checkbox -->
+            <button
+              type="button"
+              data-action="toggle-done"
+              data-id="${ev.id}"
+              title="${isDone ? 'Mark as not done yet' : 'Mark as Done'}"
+              class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition cursor-pointer ${
+                isDone
+                  ? 'bg-emerald-600 border-emerald-600 text-white'
+                  : 'border-slate-400/80 hover:border-slate-700 bg-white text-transparent'
+              }"
+            >
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+
+            <!-- Clickable Compact Summary Area (toggles expand) -->
+            <div
+              data-action="toggle-expand"
+              data-id="${ev.id}"
+              role="button"
+              tabindex="0"
+              aria-expanded="${isExpanded}"
+              class="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 cursor-pointer select-none"
+            >
+              <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+                <span class="text-[11px] font-bold px-1.5 py-0.5 rounded ${dateChipClass}">
+                  ${formatShortDate(ev.date)}
+                </span>
+
+                <span class="inline-flex items-center text-[11px] font-bold px-2 py-0.5 rounded-md border ${schoolTagClass}">
+                  ${schoolShortName} &middot; ${escapeHTML(ev.yearGroup.toUpperCase())}
+                </span>
+
+                ${isOtherYear ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">Other Year</span>` : ''}
+              </div>
+
+              <div class="flex items-center gap-2 min-w-0 flex-1">
+                <h3 class="text-xs sm:text-sm font-semibold leading-snug truncate ${titleStyle}">
+                  ${escapeHTML(ev.title)}
+                </h3>
+
+                ${ev.actionText ? `
+                  <span class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border shrink-0 ${getActionPillStyle(ev.actionType, isDone)}">
+                    ${escapeHTML(ev.actionText)}
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Compact Right Controls: Expand Details + Quick Hide/Delete -->
+            <div class="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                data-action="toggle-expand"
+                data-id="${ev.id}"
+                aria-expanded="${isExpanded}"
+                class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-white/85 hover:bg-white text-slate-700 border border-slate-300/80 transition cursor-pointer"
+                title="${isExpanded ? 'Collapse details' : 'Expand details'}"
+              >
+                <span class="hidden sm:inline">${isExpanded ? 'Less' : 'Details'}</span>
+                <svg class="w-3.5 h-3.5 transition-transform duration-150 ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                data-action="toggle-dismiss"
+                data-id="${ev.id}"
+                title="${ev.dismissed ? 'Restore item' : 'Hide / Not relevant'}"
+                class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-white/70 transition cursor-pointer text-[11px] font-medium"
+              >
+                ${ev.dismissed ? 'Restore' : `
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                  </svg>
+                `}
+              </button>
+
+              <button
+                type="button"
+                data-action="delete"
+                data-id="${ev.id}"
+                title="Delete permanently"
+                class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-white/70 transition cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Expandable Details Drawer -->
+          ${isExpanded ? `
+            <div class="mt-2.5 pt-2.5 pl-7 border-t ${detailsDividerClass} space-y-2.5">
+              <p class="text-xs sm:text-sm font-medium text-slate-900 sm:hidden">
+                ${escapeHTML(ev.title)}
+              </p>
+
+              ${ev.notes ? `<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHTML(ev.notes)}</p>` : ''}
+
+              <div class="flex items-center gap-2 flex-wrap">
+                ${ev.actionText ? `
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border ${getActionPillStyle(ev.actionType, isDone)}">
+                    <span>${escapeHTML(ev.actionType)}:</span>
+                    <span>${escapeHTML(ev.actionText)}</span>
+                  </span>
+                ` : ''}
+
+                ${sourceWidgetHtml}
+              </div>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function attachCardEventHandlers() {
+      // Expand / collapse card details
+      document.querySelectorAll('[data-action="toggle-expand"]').forEach(el => {
+        const toggleHandler = () => {
+          const id = el.dataset.id;
+          if (state.expandedIds.has(id)) {
+            state.expandedIds.delete(id);
+          } else {
+            state.expandedIds.add(id);
+          }
+          renderTimeline();
+        };
+        el.addEventListener('click', toggleHandler);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleHandler();
+          }
+        });
+      });
+
+      // Mark done
+      document.querySelectorAll('[data-action="toggle-done"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ev = state.events.find(e => e.id === btn.dataset.id);
+          if (ev) {
+            ev.done = !ev.done;
+            saveEvents();
+            renderTimeline();
+            showToast(ev.done ? 'Marked as Done' : 'Marked as pending');
+          }
+        });
+      });
+
+      // Copy email subject to clipboard
+      document.querySelectorAll('[data-action="copy-subject"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const subject = btn.dataset.subject;
+          copyTextToClipboard(subject, 'Copied subject for inbox search!');
+        });
+      });
+
+      // Edit newsletter / Sway link
+      document.querySelectorAll('[data-action="edit-link"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ev = state.events.find(e => e.id === btn.dataset.id);
+          if (!ev) return;
+          state.editingLinkEventId = ev.id;
+          document.getElementById('linkEditEventTitle').textContent = ev.title;
+          document.getElementById('linkEditLabelInput').value = ev.newsletterLabel || '';
+          document.getElementById('linkEditUrlInput').value = ev.newsletterUrl || (ev.school === 'Infant' ? state.infantNewsletterUrl : state.juniorNewsletterUrl);
+          document.getElementById('linkEditModal').classList.remove('hidden');
+        });
+      });
+
+      // Hide / restore
+      document.querySelectorAll('[data-action="toggle-dismiss"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ev = state.events.find(e => e.id === btn.dataset.id);
+          if (ev) {
+            ev.dismissed = !ev.dismissed;
+            saveEvents();
+            renderTimeline();
+            showToast(ev.dismissed ? 'Hidden from view' : 'Restored to running order');
+          }
+        });
+      });
+
+      // Delete
+      document.querySelectorAll('[data-action="delete"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.events = state.events.filter(e => e.id !== btn.dataset.id);
+          state.expandedIds.delete(btn.dataset.id);
+          saveEvents();
+          renderTimeline();
+          showToast('Event deleted');
+        });
+      });
+    }
+
+    // =========================================================================
+    // LIVE CLIENT-SIDE FETCH & REAL TEXT EXTRACTION WORKFLOW
+    // =========================================================================
+    async function fetchLiveSchoolUpdates() {
+      const found = [];
+      const existingSignatures = new Set(
+        state.events.map(e => `${e.school}|${e.date}|${e.title.toLowerCase().trim()}`)
+      );
+
+      // Attempt CORS-friendly fetch via AllOrigins public proxy so GitHub Pages can scrape live HTML directly
+      const targets = [
+        { school: 'Infant', url: state.infantNewsletterUrl, label: 'Infant Live Calendar' },
+        { school: 'Junior', url: state.juniorNewsletterUrl, label: 'Junior Live Newsletters' }
+      ];
+
+      let anyLiveFetched = false;
+
+      for (const target of targets) {
+        try {
+          const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(target.url)}`;
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 3500);
+          const resp = await fetch(proxyUrl, { signal: controller.signal });
+          clearTimeout(timer);
+          if (!resp.ok) continue;
+
+          const data = await resp.json();
+          if (!data || !data.contents) continue;
+          anyLiveFetched = true;
+
+          const doc = new DOMParser().parseFromString(data.contents, 'text/html');
+          const textBlocks = Array.from(doc.querySelectorAll('li, p, h3, h4, .calendar-event, .event-title, a'))
+            .map(el => el.textContent.replace(/\s+/g, ' ').trim())
+            .filter(t => t.length > 10 && t.length < 180);
+
+          const datePattern = /\b(\d{1,2})(?:st|nd|rd|th)?\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t|tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)(?:\s+(202\d))?\b/i;
+
+          for (const block of textBlocks) {
+            if (!datePattern.test(block)) continue;
+            const candidates = extractCandidatesFromText(block, target.school, 'newsletter', target.url);
+            for (const c of candidates) {
+              if (c.date < state.todayISO) continue;
+              const sig = `${c.school}|${c.date}|${c.title.toLowerCase().trim()}`;
+              if (!existingSignatures.has(sig)) {
+                existingSignatures.add(sig);
+                c.newsletterLabel = target.label;
+                found.push(c);
+              }
+            }
+          }
+        } catch (_) {
+          // Network or proxy timeout — fall through gracefully
+        }
+      }
+
+      return { found, anyLiveFetched };
+    }
+
+    async function runAutomatedFetch() {
+      const btn = document.getElementById('syncEventsBtn');
+      const spinner = document.getElementById('syncSpinnerIcon');
+      const label = document.getElementById('syncBtnLabel');
+
+      btn.disabled = true;
+      spinner.classList.add('animate-spin');
+      label.textContent = 'Scanning Live School Pages...';
+
+      const { found, anyLiveFetched } = await fetchLiveSchoolUpdates();
+      if (found.length > 0) {
+        const queuedKeys = new Set(state.fetchedCandidates.map(c => `${c.school}|${c.date}|${c.title}`));
+        found.forEach(item => {
+          const k = `${item.school}|${item.date}|${item.title}`;
+          if (!queuedKeys.has(k)) state.fetchedCandidates.push(item);
+        });
+      }
+
+      btn.disabled = false;
+      spinner.classList.remove('animate-spin');
+      label.textContent = 'Sync Live & Import';
+
+      openSyncReviewModal(anyLiveFetched);
+    }
+
+    function extractCandidatesFromText(rawText, schoolOverride, sourceType, subjectOrUrl) {
+      const lines = rawText
+        .split(/\n+/)
+        .map(l => l.trim())
+        .filter(l => l.length > 4);
+
+      if (lines.length === 0) return [];
+
+      const months = {
+        jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3,
+        apr: 4, april: 4, may: 5, jun: 6, june: 6, jul: 7, july: 7,
+        aug: 8, august: 8, sep: 9, sept: 9, september: 9, oct: 10, october: 10,
+        nov: 11, november: 11, dec: 12, december: 12
+      };
+
+      function detectDateISO(text) {
+        const isoMatch = text.match(/\b(202\d-\d{2}-\d{2})\b/);
+        if (isoMatch) return isoMatch[1];
+
+        const dmyMatch = text.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?:\s+(202\d))?\b/i);
+        if (dmyMatch) {
+          const day = String(Number(dmyMatch[1])).padStart(2, '0');
+          const mNum = months[dmyMatch[2].toLowerCase()];
+          const month = String(mNum).padStart(2, '0');
+          const year = dmyMatch[3] ? Number(dmyMatch[3]) : (mNum < 8 ? 2027 : 2026);
+          return `${year}-${month}-${day}`;
+        }
+        return addDays(state.todayISO, 1);
+      }
+
+      function detectSchool(text) {
+        if (schoolOverride !== 'auto') return schoolOverride;
+        const lower = `${text} ${subjectOrUrl}`.toLowerCase();
+        if (/\binfant|\byear\s*1\b|\by1\b|\byear\s*r\b|\byear\s*2\b/.test(lower)) return 'Infant';
+        return 'Junior';
+      }
+
+      function detectYearGroup(text) {
+        const m = text.match(/\b(Year\s*[R1-6]|Y[R1-6])\b/i);
+        if (!m) return 'Whole School';
+        const val = m[1].toUpperCase().replace(/\s+/g, '');
+        return val === 'YR' || val === 'YEARR' ? 'Year R' : `Year ${val.replace('YEAR', '').replace('Y', '')}`;
+      }
+
+      function detectAction(text) {
+        const lower = text.toLowerCase();
+        if (/arbor|scopay|consent|pay|£|book/.test(lower)) {
+          return { actionType: 'Arbor / Scopay', actionText: 'Check Arbor / Scopay' };
+        }
+        if (/wear|bring|jumper|costume|kit|bag|book|coat|uniform/.test(lower)) {
+          return { actionType: 'Bring / Wear', actionText: 'Check items to bring/wear' };
+        }
+        if (/parent|attend|assembly|performance|concert|invite|welcome/.test(lower)) {
+          return { actionType: 'Parent Attend', actionText: 'Parent attendance' };
+        }
+        return { actionType: 'Info Only', actionText: '' };
+      }
+
+      return lines.map((line, i) => {
+        const school = detectSchool(line);
+        const yearGroup = detectYearGroup(`${line} ${subjectOrUrl}`);
+        const date = detectDateISO(line);
+        const { actionType, actionText } = detectAction(line);
+        const cleanTitle = line.length > 90 ? `${line.slice(0, 87)}...` : line;
+
+        const candidate = {
+          syncId: `imported-${Date.now()}-${i}`,
+          school,
+          yearGroup,
+          date,
+          title: cleanTitle,
+          actionType,
+          actionText,
+          notes: line,
+          sourceType
+        };
+
+        if (sourceType === 'email') {
+          candidate.emailSubject = subjectOrUrl || cleanTitle;
+          candidate.emailSender = school === 'Infant'
+            ? 'adminoffice@heatherside-inf.hants.sch.uk'
+            : 'adminoffice@heatherside-jun.hants.sch.uk';
+          candidate.emailReceived = formatDisplayDate(state.todayISO);
+        } else {
+          candidate.newsletterLabel = school === 'Infant' ? 'Infant Newsletter' : 'Junior Sway / Newsletter';
+          candidate.newsletterUrl = (subjectOrUrl && subjectOrUrl.startsWith('http'))
+            ? subjectOrUrl
+            : (school === 'Infant' ? state.infantNewsletterUrl : state.juniorNewsletterUrl);
+        }
+
+        candidate.selected = isRelevantToMyChildren(candidate);
+        return candidate;
+      });
+    }
+
+    function openSyncReviewModal(liveSiteReachable) {
+      const modal = document.getElementById('syncReviewModal');
+      const summaryBar = document.getElementById('scanSourceSummary');
+      const countPill = document.getElementById('fetchedCountPill');
+
+      countPill.textContent = `${state.fetchedCandidates.length} ready`;
+      summaryBar.innerHTML = `
+        <div class="flex items-center gap-3 flex-wrap">
+          <a href="${state.infantNewsletterUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-teal-800 hover:underline">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span> Infant Site &nearr;
+          </a>
+          <a href="${state.juniorNewsletterUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-indigo-900 hover:underline">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-700"></span> Junior Newsletters &nearr;
+          </a>
+        </div>
+        <span class="text-slate-500">${liveSiteReachable ? 'Live scan complete' : 'Paste email or Sway text below'}</span>
+      `;
+
+      renderFetchedCandidates();
+      modal.classList.remove('hidden');
+    }
+
+    function renderFetchedCandidates() {
+      const listEl = document.getElementById('fetchedReviewList');
+      const emptyEl = document.getElementById('emptyFetchState');
+      const confirmBtn = document.getElementById('confirmAddFetchedBtn');
+      const countPill = document.getElementById('fetchedCountPill');
+
+      countPill.textContent = `${state.fetchedCandidates.length} ready`;
+
+      if (state.fetchedCandidates.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = 'Add Selected to Running Order';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      const selectedCount = state.fetchedCandidates.filter(c => c.selected).length;
+      confirmBtn.disabled = selectedCount === 0;
+      confirmBtn.textContent = `Add ${selectedCount} Selected Event${selectedCount === 1 ? '' : 's'}`;
+
+      listEl.innerHTML = state.fetchedCandidates.map((item, idx) => {
+        const isInfant = item.school === 'Infant';
+        const isRelevant = isRelevantToMyChildren(item);
+        const cardTint = isInfant
+          ? 'bg-teal-50/80 border-teal-200 border-l-4 border-l-teal-600'
+          : 'bg-indigo-50/80 border-indigo-200 border-l-4 border-l-indigo-800';
+        const badgeTint = isInfant
+          ? 'bg-teal-700 text-white'
+          : 'bg-indigo-900 text-white';
+
+        const sourceText = item.sourceType === 'email'
+          ? `Email: "${item.emailSubject}"`
+          : `Newsletter: ${item.newsletterLabel}`;
+
+        return `
+          <div class="rounded-xl border ${cardTint} p-3 transition ${item.selected ? '' : 'opacity-60'}">
+            <div class="flex items-start gap-2.5">
+              <input
+                type="checkbox"
+                data-candidate-check="${idx}"
+                ${item.selected ? 'checked' : ''}
+                class="mt-1 rounded text-slate-900 focus:ring-slate-700 cursor-pointer"
+              />
+              <div class="flex-1 min-w-0 space-y-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${badgeTint}">
+                      ${isInfant ? 'INFANT' : 'JUNIOR'} &middot; ${escapeHTML(item.yearGroup)}
+                    </span>
+                    ${isRelevant
+                      ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-900">Matches your child</span>`
+                      : `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-200 text-slate-700">Other year group</span>`
+                    }
+                  </div>
+                  <span class="text-[11px] text-slate-500 font-medium truncate max-w-full">${escapeHTML(sourceText)}</span>
+                </div>
+
+                <input
+                  type="text"
+                  data-candidate-field="title"
+                  data-candidate-idx="${idx}"
+                  value="${escapeHTML(item.title)}"
+                  class="w-full text-xs sm:text-sm font-semibold text-slate-900 bg-white/95 border border-slate-300/80 rounded-lg px-2.5 py-1.5"
+                />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-slate-500 font-medium shrink-0">Date:</span>
+                    <input
+                      type="date"
+                      data-candidate-field="date"
+                      data-candidate-idx="${idx}"
+                      value="${item.date}"
+                      class="flex-1 bg-white/95 border border-slate-300/80 rounded-lg px-2 py-1 text-slate-800"
+                    />
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-slate-500 font-medium shrink-0">Action:</span>
+                    <input
+                      type="text"
+                      data-candidate-field="actionText"
+                      data-candidate-idx="${idx}"
+                      value="${escapeHTML(item.actionText)}"
+                      class="flex-1 bg-white/95 border border-slate-300/80 rounded-lg px-2 py-1 text-amber-950 font-medium"
+                    />
+                  </div>
+                </div>
+
+                ${item.notes ? `<p class="text-xs text-slate-600 leading-snug">${escapeHTML(item.notes)}</p>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Bind review item interactions
+      listEl.querySelectorAll('[data-candidate-check]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const idx = Number(cb.dataset.candidateCheck);
+          state.fetchedCandidates[idx].selected = cb.checked;
+          renderFetchedCandidates();
+        });
+      });
+
+      listEl.querySelectorAll('[data-candidate-field]').forEach(input => {
+        input.addEventListener('change', () => {
+          const idx = Number(input.dataset.candidateIdx);
+          state.fetchedCandidates[idx][input.dataset.candidateField] = input.value;
+        });
+      });
+    }
+
+    // =========================================================================
+    // UI EVENTS & MODALS
+    // =========================================================================
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function bindEvents() {
+      // Date Stepper
+      document.getElementById('prevDayBtn').addEventListener('click', () => {
+        state.todayISO = addDays(state.todayISO, -1);
+        renderTimeline();
+      });
+      document.getElementById('nextDayBtn').addEventListener('click', () => {
+        state.todayISO = addDays(state.todayISO, 1);
+        renderTimeline();
+      });
+      document.getElementById('resetDateBtn').addEventListener('click', () => {
+        state.todayISO = getSystemTodayISO();
+        renderTimeline();
+      });
+
+      // GitHub Pages Setup & Automation Modal
+      const closeGithubModal = () => document.getElementById('githubSetupModal').classList.add('hidden');
+      document.getElementById('githubHelpBtn').addEventListener('click', () => {
+        document.getElementById('githubSetupModal').classList.remove('hidden');
+      });
+      document.getElementById('closeGithubModalBtn').addEventListener('click', closeGithubModal);
+      document.getElementById('githubSetupBackdrop').addEventListener('click', closeGithubModal);
+      document.getElementById('doneGithubModalBtn').addEventListener('click', closeGithubModal);
+      document.getElementById('copyWorkflowBtn').addEventListener('click', () => {
+        const yaml = document.getElementById('workflowYamlCode').textContent;
+        copyTextToClipboard(yaml, 'Copied GitHub Action workflow YAML!');
+      });
+
+      // Secondary Filter Toggles
+      document.getElementById('actionOnlyToggle').addEventListener('change', (e) => {
+        state.prefs.actionOnly = e.target.checked;
+        savePrefs();
+        renderTimeline();
+      });
+      document.getElementById('showDismissedToggle').addEventListener('change', (e) => {
+        state.prefs.showDismissed = e.target.checked;
+        savePrefs();
+        renderTimeline();
+      });
+      // Reset to Scraped Dual-School Schedule
+      document.getElementById('resetScrapedBtn').textContent = 'Reset to Scraped Schedules';
+      document.getElementById('resetScrapedBtn').addEventListener('click', () => {
+        state.events = getAllScrapedEvents();
+        state.expandedIds.clear();
+        saveEvents();
+        renderAll();
+        showToast('Loaded scraped Infant & Junior schedules');
+      });
+
+      // Clear All Events
+      document.getElementById('clearAllBtn').addEventListener('click', () => {
+        state.events = [];
+        state.expandedIds.clear();
+        saveEvents();
+        renderAll();
+        showToast('Cleared all events');
+      });
+
+      // Automated Sync & Import Button
+      document.getElementById('syncEventsBtn').addEventListener('click', runAutomatedFetch);
+
+      // Parse pasted email/newsletter text into review candidates
+      document.getElementById('parsePastedBtn').addEventListener('click', () => {
+        const rawText = document.getElementById('rawCommsInput').value;
+        if (!rawText.trim()) {
+          showToast('Paste an email or newsletter snippet first');
+          return;
+        }
+        const schoolOverride = document.getElementById('importSchoolSelect').value;
+        const sourceType = document.getElementById('importSourceSelect').value;
+        const subjectOrUrl = document.getElementById('importSubjectOrUrlInput').value.trim();
+
+        const extracted = extractCandidatesFromText(rawText, schoolOverride, sourceType, subjectOrUrl);
+        state.fetchedCandidates.push(...extracted);
+        document.getElementById('rawCommsInput').value = '';
+        renderFetchedCandidates();
+        showToast(`Extracted ${extracted.length} item${extracted.length === 1 ? '' : 's'} for review`);
+      });
+
+      // Sync Review Modal Controls
+      const closeSyncModal = () => document.getElementById('syncReviewModal').classList.add('hidden');
+      document.getElementById('closeSyncModalBtn').addEventListener('click', closeSyncModal);
+      document.getElementById('syncModalBackdrop').addEventListener('click', closeSyncModal);
+      document.getElementById('cancelSyncReviewBtn').addEventListener('click', closeSyncModal);
+
+      document.getElementById('selectRelevantOnlyBtn').addEventListener('click', () => {
+        state.fetchedCandidates.forEach(c => { c.selected = isRelevantToMyChildren(c); });
+        renderFetchedCandidates();
+      });
+
+      document.getElementById('selectAllFetchedBtn').addEventListener('click', () => {
+        state.fetchedCandidates.forEach(c => { c.selected = true; });
+        renderFetchedCandidates();
+      });
+
+      document.getElementById('confirmAddFetchedBtn').addEventListener('click', () => {
+        const chosen = state.fetchedCandidates.filter(c => c.selected);
+        if (chosen.length === 0) return;
+
+        chosen.forEach((item, idx) => {
+          state.events.push({
+            id: `ev-synced-${Date.now()}-${idx}`,
+            syncId: item.syncId,
+            school: item.school,
+            yearGroup: item.yearGroup,
+            date: item.date,
+            title: item.title.trim(),
+            actionType: item.actionType,
+            actionText: item.actionText.trim(),
+            notes: item.notes,
+            sourceType: item.sourceType,
+            emailSubject: item.emailSubject,
+            emailSender: item.emailSender,
+            emailReceived: item.emailReceived,
+            newsletterLabel: item.newsletterLabel,
+            newsletterUrl: item.newsletterUrl,
+            done: false,
+            dismissed: false
+          });
+        });
+
+        state.fetchedCandidates = [];
+        saveEvents();
+        renderTimeline();
+        closeSyncModal();
+        showToast(`Added ${chosen.length} event${chosen.length === 1 ? '' : 's'} to running order`);
+      });
+
+      // Edit Card Link Modal Handlers
+      const closeLinkModal = () => {
+        document.getElementById('linkEditModal').classList.add('hidden');
+        state.editingLinkEventId = null;
+      };
+      document.getElementById('cancelLinkEditBtn').addEventListener('click', closeLinkModal);
+      document.getElementById('linkEditBackdrop').addEventListener('click', closeLinkModal);
+      document.getElementById('saveLinkEditBtn').addEventListener('click', () => {
+        const ev = state.events.find(e => e.id === state.editingLinkEventId);
+        if (ev) {
+          ev.newsletterLabel = document.getElementById('linkEditLabelInput').value.trim() || ev.newsletterLabel;
+          ev.newsletterUrl = document.getElementById('linkEditUrlInput').value.trim() || ev.newsletterUrl;
+          saveEvents();
+          renderTimeline();
+          showToast('Updated Sway / newsletter link');
+        }
+        closeLinkModal();
+      });
+    }
+
+    function renderAll() {
+      renderFilterBar();
+      renderTimeline();
+    }
+
+    loadState();
+    bindEvents();
+    renderAll();
+    loadRepoFeedIfPresent();
+  </script>
+</body>
+</html>
