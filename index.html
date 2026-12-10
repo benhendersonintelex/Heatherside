@@ -42,37 +42,36 @@
 
   <!-- Sticky Top Navigation & Dual-School Context Header -->
   <header class="bg-white border-b border-slate-200/90 sticky top-0 z-30 shadow-2xs">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
         <!-- Brand & Family Context -->
-        <div class="flex items-start sm:items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-700 to-indigo-900 text-white flex items-center justify-center shrink-0 shadow-xs">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-700 to-indigo-900 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </div>
           <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Heatherside Schools Running Order</h1>
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Heatherside Schools Running Order</h1>
+              <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-800 border border-teal-200">
                 <span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span> Infant · Y1
               </span>
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">
+              <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">
                 <span class="w-1.5 h-1.5 rounded-full bg-indigo-700"></span> Junior · Y3
               </span>
             </div>
-            <p class="text-xs text-slate-500 mt-0.5">Consolidated Infant &amp; Junior Newsletters, Sways &amp; Parent Emails</p>
           </div>
         </div>
 
         <!-- Primary Actions -->
-        <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex items-center gap-1.5 flex-wrap">
           <button
             id="syncEventsBtn"
             type="button"
-            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 shadow-xs transition cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 shadow-xs transition cursor-pointer"
           >
-            <svg id="syncSpinnerIcon" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <svg id="syncSpinnerIcon" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
             <span id="syncBtnLabel">Sync Live &amp; Import</span>
@@ -82,27 +81,27 @@
           <button
             id="githubHelpBtn"
             type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition cursor-pointer"
             title="How to host on GitHub Pages with daily automatic updates"
           >
-            <svg class="w-4 h-4 text-slate-700" fill="currentColor" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-slate-700" fill="currentColor" viewBox="0 0 24 24">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
             </svg>
-            <span class="hidden sm:inline">GitHub Auto-Sync Setup</span>
+            <span class="hidden sm:inline">GitHub Auto-Sync</span>
           </button>
         </div>
       </div>
 
-      <!-- Date Stepper & Quick Summary Bar -->
-      <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-xs">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="text-slate-500 font-medium">Reference Date:</span>
-          <div class="inline-flex items-center bg-slate-100 rounded-lg p-0.5 border border-slate-200/80">
-            <button id="prevDayBtn" type="button" class="px-2 py-1 rounded-md hover:bg-white text-slate-600 font-medium transition cursor-pointer" title="Previous day">&larr;</button>
-            <span id="currentDateLabel" class="px-2.5 py-1 font-semibold text-slate-900">Today</span>
-            <button id="nextDayBtn" type="button" class="px-2 py-1 rounded-md hover:bg-white text-slate-600 font-medium transition cursor-pointer" title="Next day">&rarr;</button>
+      <!-- Compact Date Stepper & Quick Summary Bar -->
+      <div class="mt-2 pt-2 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-xs">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-slate-500 font-medium">Date:</span>
+          <div class="inline-flex items-center bg-slate-100 rounded-md p-0.5 border border-slate-200/80">
+            <button id="prevDayBtn" type="button" class="px-1.5 py-0.5 rounded hover:bg-white text-slate-600 font-medium transition cursor-pointer" title="Previous day">&larr;</button>
+            <span id="currentDateLabel" class="px-2 py-0.5 font-semibold text-slate-900">Today</span>
+            <button id="nextDayBtn" type="button" class="px-1.5 py-0.5 rounded hover:bg-white text-slate-600 font-medium transition cursor-pointer" title="Next day">&rarr;</button>
           </div>
-          <span id="liveTodayBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+          <span id="liveTodayBadge" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Live Today
           </span>
           <button id="resetDateBtn" type="button" class="text-indigo-700 hover:underline font-medium hidden cursor-pointer">
@@ -110,41 +109,41 @@
           </button>
         </div>
 
-        <div id="summaryStats" class="flex items-center gap-3 text-slate-600">
+        <div id="summaryStats" class="flex items-center gap-2.5 text-slate-600">
           <!-- Populated dynamically -->
         </div>
       </div>
     </div>
   </header>
 
-  <!-- School & Relevance Filter Bar -->
-  <section class="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 pb-2">
-    <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-2xs space-y-3">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+  <!-- Compact School & Relevance Filter Bar -->
+  <section class="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-3 pb-1">
+    <div class="bg-white rounded-xl border border-slate-200/90 px-3 py-2 shadow-2xs">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
         <!-- School Filter Pills -->
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">View:</span>
-          <div id="schoolFilterContainer" class="flex items-center gap-1.5 flex-wrap">
+        <div class="flex items-center gap-1 flex-wrap">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">View:</span>
+          <div id="schoolFilterContainer" class="flex items-center gap-1 flex-wrap">
             <!-- Rendered by JS -->
           </div>
         </div>
 
         <!-- Secondary Toggles -->
-        <div class="flex items-center gap-2 flex-wrap pt-2 md:pt-0 border-t md:border-t-0 border-slate-100">
-          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50/90 border border-amber-200 text-xs font-medium text-amber-900 cursor-pointer select-none">
+        <div class="flex items-center gap-1.5 flex-wrap pt-1.5 md:pt-0 border-t md:border-t-0 border-slate-100">
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50/90 border border-amber-200 text-xs font-medium text-amber-900 cursor-pointer select-none">
             <input id="actionOnlyToggle" type="checkbox" class="rounded text-amber-600 focus:ring-amber-500" />
-            <span>Action Required Only</span>
+            <span>Action Only</span>
           </label>
 
-          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-600 cursor-pointer select-none">
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-600 cursor-pointer select-none">
             <input id="showDismissedToggle" type="checkbox" class="rounded text-slate-600 focus:ring-slate-500" />
-            <span>Show Hidden / Other Years</span>
+            <span>Other Years</span>
           </label>
 
           <button
             id="openArchiveBtn"
             type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-xs font-medium text-slate-700 transition cursor-pointer"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-xs font-medium text-slate-700 transition cursor-pointer"
           >
             <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
@@ -157,7 +156,7 @@
   </section>
 
   <!-- Main Running Order Timeline -->
-  <main id="timelineContainer" class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-4 flex-1 space-y-7">
+  <main id="timelineContainer" class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-2.5 flex-1 space-y-4">
     <!-- Chronological buckets rendered here -->
   </main>
 
@@ -185,99 +184,153 @@
   <div id="syncReviewModal" class="fixed inset-0 z-40 hidden" aria-modal="true" role="dialog">
     <div id="syncModalBackdrop" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs transition-opacity"></div>
 
-    <div class="fixed inset-0 overflow-y-auto p-3 sm:p-6 flex items-center justify-center">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-2xl overflow-hidden relative my-auto">
+    <div class="fixed inset-0 overflow-y-auto p-3 sm:p-6 flex items-start sm:items-center justify-center">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-2xl overflow-hidden relative my-auto max-h-[92vh] flex flex-col">
         <!-- Modal Header -->
-        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/90">
+        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/90 shrink-0">
           <div>
             <div class="flex items-center gap-2">
-              <h2 class="text-base sm:text-lg font-bold text-slate-900">Import &amp; Review Events</h2>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900">Import &amp; Review Events</h2>
               <span id="fetchedCountPill" class="px-2 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-900">0 ready</span>
             </div>
-            <p class="text-xs text-slate-500 mt-0.5">Live-checks school pages &amp; parses pasted email/newsletter text for review</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Live-checks school pages &amp; parses pasted email/newsletter text</p>
           </div>
-          <button id="closeSyncModalBtn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          <button id="closeSyncModalBtn" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        <!-- Source Scan Status Bar -->
-        <div id="scanSourceSummary" class="px-5 py-2.5 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
-          <!-- Populated dynamically during sync -->
-        </div>
+        <div class="overflow-y-auto flex-1">
+          <!-- Source Scan Status Bar -->
+          <div id="scanSourceSummary" class="px-4 py-2 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+            <!-- Populated dynamically during sync -->
+          </div>
 
-        <!-- Paste Real Email / Newsletter Extractor -->
-        <div class="px-5 pt-4 pb-2 space-y-2.5 border-b border-slate-100 bg-slate-50/40">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <label for="rawCommsInput" class="text-xs font-semibold text-slate-700">
-              Paste Email or Sway Newsletter Text to Extract Events:
-            </label>
-            <div class="flex items-center gap-1.5 text-xs">
-              <select id="importSchoolSelect" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-800">
-                <option value="auto">Auto-detect School</option>
-                <option value="Infant">Infant School (Y1)</option>
-                <option value="Junior">Junior School (Y3)</option>
-              </select>
-              <select id="importSourceSelect" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-800">
-                <option value="email">Parent Email</option>
-                <option value="newsletter">Newsletter / Sway</option>
-              </select>
+          <!-- Live Step-by-Step Sync Progress Feed -->
+          <div id="syncProgressPanel" class="px-4 py-2.5 bg-slate-900 text-slate-100 border-b border-slate-800 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span id="syncProgressDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span id="syncProgressHeadline" class="text-xs font-semibold text-white">Initializing sync pipeline...</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span id="syncEnginePill" class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                  Engine: Checking...
+                </span>
+                <button
+                  id="toggleGeminiKeyBtn"
+                  type="button"
+                  class="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer"
+                >
+                  Gemini Key
+                </button>
+              </div>
+            </div>
+
+            <!-- Collapsible Browser Gemini API Key Bar (bypasses school firewall via Google Search grounding) -->
+            <div id="geminiKeyDrawer" class="hidden pt-1.5 pb-0.5 border-t border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
+              <input
+                id="browserGeminiKeyInput"
+                type="password"
+                placeholder="Paste Google AI Studio GEMINI_API_KEY (saved locally in browser)..."
+                class="flex-1 rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1 text-[11px] font-mono text-white placeholder-slate-400 focus:outline-none focus:border-indigo-400"
+              />
+              <div class="flex items-center gap-1.5">
+                <button
+                  id="saveBrowserGeminiKeyBtn"
+                  type="button"
+                  class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold cursor-pointer"
+                >
+                  Save &amp; Re-Sync
+                </button>
+                <button
+                  id="clearBrowserGeminiKeyBtn"
+                  type="button"
+                  class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] cursor-pointer"
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <ul id="syncStepsList" class="space-y-1 text-[11px] font-mono text-slate-300 max-h-32 overflow-y-auto">
+              <!-- Live log lines appended here -->
+            </ul>
+          </div>
+
+          <!-- Paste Real Email / Newsletter Extractor -->
+          <div class="px-4 pt-3 pb-2.5 space-y-2 border-b border-slate-100 bg-slate-50/40">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="rawCommsInput" class="text-xs font-semibold text-slate-700">
+                Paste Email or Sway Newsletter Text to Extract Events:
+              </label>
+              <div class="flex items-center gap-1.5 text-xs">
+                <select id="importSchoolSelect" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-800">
+                  <option value="auto">Auto-detect School</option>
+                  <option value="Infant">Infant School (Y1)</option>
+                  <option value="Junior">Junior School (Y3)</option>
+                </select>
+                <select id="importSourceSelect" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-800">
+                  <option value="email">Parent Email</option>
+                  <option value="newsletter">Newsletter / Sway</option>
+                </select>
+              </div>
+            </div>
+            <textarea
+              id="rawCommsInput"
+              rows="2"
+              placeholder="Paste an email from Arbor/school office or paragraphs copied from the Sway newsletter..."
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900"
+            ></textarea>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+              <input
+                id="importSubjectOrUrlInput"
+                type="text"
+                placeholder="Optional: Email subject line (or Sway URL)"
+                class="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700"
+              />
+              <button
+                id="parsePastedBtn"
+                type="button"
+                class="px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition cursor-pointer shrink-0"
+              >
+                Extract to Review List
+              </button>
             </div>
           </div>
-          <textarea
-            id="rawCommsInput"
-            rows="3"
-            placeholder="Paste an email from Arbor/school office or paragraphs copied from the Sway newsletter..."
-            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900"
-          ></textarea>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pb-1">
-            <input
-              id="importSubjectOrUrlInput"
-              type="text"
-              placeholder="Optional: Email subject line (or Sway URL)"
-              class="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700"
-            />
-            <button
-              id="parsePastedBtn"
-              type="button"
-              class="px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition cursor-pointer shrink-0"
-            >
-              Extract to Review List
-            </button>
-          </div>
-        </div>
 
-        <!-- Review List -->
-        <div class="p-5 space-y-3">
-          <div class="flex items-center justify-between text-xs">
-            <span class="text-slate-500 font-medium">Review extracted events before adding to your timeline:</span>
-            <div class="flex items-center gap-2">
-              <button id="selectRelevantOnlyBtn" type="button" class="text-teal-700 hover:underline font-semibold cursor-pointer">Select Y1 &amp; Y3 Relevant</button>
-              <span class="text-slate-300">|</span>
-              <button id="selectAllFetchedBtn" type="button" class="text-slate-600 hover:underline font-medium cursor-pointer">Select All</button>
+          <!-- Review List -->
+          <div class="p-4 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-500 font-medium">Review extracted events before adding to your timeline:</span>
+              <div class="flex items-center gap-2">
+                <button id="selectRelevantOnlyBtn" type="button" class="text-teal-700 hover:underline font-semibold cursor-pointer">Select Y1 &amp; Y3 Relevant</button>
+                <span class="text-slate-300">|</span>
+                <button id="selectAllFetchedBtn" type="button" class="text-slate-600 hover:underline font-medium cursor-pointer">Select All</button>
+              </div>
             </div>
-          </div>
 
-          <div id="fetchedReviewList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
-            <!-- Rendered fetched candidates -->
-          </div>
+            <div id="fetchedReviewList" class="space-y-2 max-h-52 overflow-y-auto pr-1">
+              <!-- Rendered fetched candidates -->
+            </div>
 
-          <div id="emptyFetchState" class="py-6 text-center space-y-1.5">
-            <p class="text-sm font-semibold text-slate-800">No new items queued for review yet</p>
-            <p class="text-xs text-slate-500 max-w-md mx-auto">
-              Live school website feeds are checked automatically when you open this dialog, or paste any parent email / Sway text above to extract dates and actions.
-            </p>
+            <div id="emptyFetchState" class="py-4 text-center space-y-1">
+              <p class="text-xs sm:text-sm font-semibold text-slate-800">No new items queued for review yet</p>
+              <p class="text-xs text-slate-500 max-w-md mx-auto">
+                Live school website feeds are checked automatically when you open this dialog, or paste any parent email / Sway text above to extract dates and actions.
+              </p>
+            </div>
           </div>
         </div>
 
         <!-- Modal Footer -->
-        <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
-          <button id="cancelSyncReviewBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs sm:text-sm font-medium hover:bg-slate-50 cursor-pointer">
+        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 shrink-0">
+          <button id="cancelSyncReviewBtn" type="button" class="px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-medium hover:bg-slate-50 cursor-pointer">
             Close
           </button>
-          <button id="confirmAddFetchedBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <button id="confirmAddFetchedBtn" type="button" class="px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white text-xs font-semibold transition cursor-pointer">
             Add Selected to Running Order
           </button>
         </div>
@@ -923,17 +976,17 @@ jobs:
       const filters = [
         {
           id: 'all_my_children',
-          label: 'All My Children (Infant Y1 + Junior Y3)',
+          label: 'All (Infant Y1 + Junior Y3)',
           activeClass: 'bg-slate-900 text-white border-slate-900 shadow-2xs'
         },
         {
           id: 'infant_y1',
-          label: 'Infant School (Year 1)',
+          label: 'Infant (Y1)',
           activeClass: 'bg-teal-700 text-white border-teal-700 shadow-2xs'
         },
         {
           id: 'junior_y3',
-          label: 'Junior School (Year 3)',
+          label: 'Junior (Y3)',
           activeClass: 'bg-indigo-900 text-white border-indigo-900 shadow-2xs'
         }
       ];
@@ -947,7 +1000,7 @@ jobs:
           <button
             type="button"
             data-school-filter="${f.id}"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${classes}"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${classes}"
           >
             ${f.label}
           </button>
@@ -1105,17 +1158,17 @@ jobs:
              </div>`;
 
         return `
-          <section class="space-y-2">
+          <section class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide ${bucket.badgeClass}">
                   ${bucket.badge}
                 </span>
-                <span class="text-xs sm:text-sm font-semibold text-slate-600">${bucket.heading}</span>
+                <span class="text-xs font-semibold text-slate-600">${bucket.heading}</span>
               </div>
-              <span class="text-xs font-medium text-slate-400">${bucket.items.length} item${bucket.items.length === 1 ? '' : 's'}</span>
+              <span class="text-[11px] font-medium text-slate-400">${bucket.items.length} item${bucket.items.length === 1 ? '' : 's'}</span>
             </div>
-            <div class="space-y-2">
+            <div class="space-y-1.5">
               ${cardsHtml}
             </div>
           </section>
@@ -1248,14 +1301,14 @@ jobs:
       const detailsDividerClass = isInfant ? 'border-teal-200/80' : 'border-indigo-200/80';
 
       return `
-        <article data-id="${ev.id}" class="rounded-xl border ${cardSurface} ${mutedOverlay} px-3 py-2.5 transition">
-          <div class="flex items-center gap-2.5">
+        <article data-id="${ev.id}" class="rounded-xl border ${cardSurface} ${mutedOverlay} px-2.5 py-2 transition">
+          <div class="flex items-start sm:items-center gap-2">
             <button
               type="button"
               data-action="toggle-done"
               data-id="${ev.id}"
               title="${isDone ? 'Mark as not done yet' : 'Mark as Done'}"
-              class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition cursor-pointer ${
+              class="mt-0.5 sm:mt-0 w-4.5 h-4.5 rounded border-2 flex items-center justify-center shrink-0 transition cursor-pointer ${
                 isDone
                   ? 'bg-emerald-600 border-emerald-600 text-white'
                   : 'border-slate-400/80 hover:border-slate-700 bg-white text-transparent'
@@ -1272,44 +1325,44 @@ jobs:
               role="button"
               tabindex="0"
               aria-expanded="${isExpanded}"
-              class="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 cursor-pointer select-none"
+              class="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 cursor-pointer select-none"
             >
               <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
                 <span class="text-[11px] font-bold px-1.5 py-0.5 rounded ${dateChipClass}">
                   ${formatShortDate(ev.date)}
                 </span>
 
-                <span class="inline-flex items-center text-[11px] font-bold px-2 py-0.5 rounded-md border ${schoolTagClass}">
+                <span class="inline-flex items-center text-[11px] font-bold px-1.5 py-0.5 rounded border ${schoolTagClass}">
                   ${schoolShortName} &middot; ${escapeHTML(ev.yearGroup.toUpperCase())}
                 </span>
 
                 ${isOtherYear ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">Other Year</span>` : ''}
               </div>
 
-              <div class="flex items-center gap-2 min-w-0 flex-1">
-                <h3 class="text-xs sm:text-sm font-semibold leading-snug truncate ${titleStyle}">
+              <div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
+                <h3 class="text-xs sm:text-sm font-semibold leading-snug break-words ${titleStyle}">
                   ${escapeHTML(ev.title)}
                 </h3>
 
                 ${ev.actionText ? `
-                  <span class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border shrink-0 ${getActionPillStyle(ev.actionType, isDone)}">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold border shrink-0 ${getActionPillStyle(ev.actionType, isDone)}">
                     ${escapeHTML(ev.actionText)}
                   </span>
                 ` : ''}
               </div>
             </div>
 
-            <div class="flex items-center gap-1 shrink-0">
+            <div class="flex items-center gap-0.5 shrink-0">
               <button
                 type="button"
                 data-action="toggle-expand"
                 data-id="${ev.id}"
                 aria-expanded="${isExpanded}"
-                class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-white/85 hover:bg-white text-slate-700 border border-slate-300/80 transition cursor-pointer"
+                class="inline-flex items-center gap-1 px-1.5 py-1 rounded-md text-[11px] font-semibold bg-white/85 hover:bg-white text-slate-700 border border-slate-300/80 transition cursor-pointer"
                 title="${isExpanded ? 'Collapse details' : 'Expand details'}"
               >
                 <span class="hidden sm:inline">${isExpanded ? 'Less' : 'Details'}</span>
-                <svg class="w-3.5 h-3.5 transition-transform duration-150 ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <svg class="w-3 h-3 transition-transform duration-150 ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
@@ -1319,7 +1372,7 @@ jobs:
                 data-action="toggle-dismiss"
                 data-id="${ev.id}"
                 title="${ev.dismissed ? 'Restore item' : 'Hide / Not relevant'}"
-                class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-white/70 transition cursor-pointer text-[11px] font-medium"
+                class="p-1 rounded-md text-slate-500 hover:text-slate-800 hover:bg-white/70 transition cursor-pointer text-[11px] font-medium"
               >
                 ${ev.dismissed ? 'Restore' : `
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1333,7 +1386,7 @@ jobs:
                 data-action="archive"
                 data-id="${ev.id}"
                 title="Archive event (keeps it out of sight across refreshes)"
-                class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium text-slate-600 hover:text-slate-900 hover:bg-white/80 transition cursor-pointer"
+                class="inline-flex items-center gap-1 px-1.5 py-1 rounded-md text-[11px] font-medium text-slate-600 hover:text-slate-900 hover:bg-white/80 transition cursor-pointer"
               >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
@@ -1344,16 +1397,12 @@ jobs:
           </div>
 
           ${isExpanded ? `
-            <div class="mt-2.5 pt-2.5 pl-7 border-t ${detailsDividerClass} space-y-2.5">
-              <p class="text-xs sm:text-sm font-medium text-slate-900 sm:hidden">
-                ${escapeHTML(ev.title)}
-              </p>
-
+            <div class="mt-2 pt-2 pl-6 border-t ${detailsDividerClass} space-y-2">
               ${ev.notes ? `<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHTML(ev.notes)}</p>` : ''}
 
               <div class="flex items-center gap-2 flex-wrap">
                 ${ev.actionText ? `
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border ${getActionPillStyle(ev.actionType, isDone)}">
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-semibold border ${getActionPillStyle(ev.actionType, isDone)}">
                     <span>${escapeHTML(ev.actionType)}:</span>
                     <span>${escapeHTML(ev.actionText)}</span>
                   </span>
@@ -1439,55 +1488,187 @@ jobs:
     // =========================================================================
     // LIVE CLIENT-SIDE FETCH & GEMINI-POWERED EXTRACTION WORKFLOW
     // =========================================================================
-    async function extractWithGeminiAI(rawContent, schoolHint, sourceLabel, sourceUrl) {
+    function resetSyncProgressUI() {
+      const dot = document.getElementById('syncProgressDot');
+      const headline = document.getElementById('syncProgressHeadline');
+      const enginePill = document.getElementById('syncEnginePill');
+      const stepsList = document.getElementById('syncStepsList');
       const savedKey = localStorage.getItem(STORAGE_KEY_GEMINI) || '';
-      if (!savedKey) throw new Error('No browser Gemini key');
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${savedKey}`;
-      const prompt = `Extract upcoming actionable school calendar events for parents from this ${schoolHint} School communication.
+      const hasGeminiKey = Boolean(savedKey);
+
+      const keyInput = document.getElementById('browserGeminiKeyInput');
+      if (keyInput) keyInput.value = savedKey;
+
+      dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      headline.textContent = 'Running live source checks...';
+      enginePill.textContent = hasGeminiKey
+        ? 'Tools: Multi-Proxy + Gemini 3 Flash (Search)'
+        : 'Tools: Multi-Proxy + Rule Parser';
+      stepsList.innerHTML = '';
+    }
+
+    function appendSyncStep(status, message) {
+      const stepsList = document.getElementById('syncStepsList');
+      if (!stepsList) return;
+      const icons = {
+        running: '<span class="text-amber-400 font-bold">&#9679;</span>',
+        ok: '<span class="text-emerald-400 font-bold">&#10003;</span>',
+        warn: '<span class="text-amber-300 font-bold">&#9888;</span>',
+        info: '<span class="text-sky-400 font-bold">&#8594;</span>'
+      };
+      const li = document.createElement('li');
+      li.className = 'flex items-start gap-2 leading-snug';
+      li.innerHTML = `<span class="shrink-0 mt-0.5">${icons[status] || icons.info}</span><span class="break-words">${escapeHTML(message)}</span>`;
+      stepsList.appendChild(li);
+      stepsList.scrollTop = stepsList.scrollHeight;
+    }
+
+    function finishSyncProgressUI(totalFound, anyLiveFetched) {
+      const dot = document.getElementById('syncProgressDot');
+      const headline = document.getElementById('syncProgressHeadline');
+      dot.className = anyLiveFetched
+        ? 'w-2 h-2 rounded-full bg-emerald-400'
+        : 'w-2 h-2 rounded-full bg-sky-400';
+      headline.textContent = totalFound > 0
+        ? `Scan complete — ${totalFound} new event${totalFound === 1 ? '' : 's'} queued below for review`
+        : 'Scan complete — paste email/Sway text below or add Gemini Key above';
+    }
+
+    async function fetchHtmlViaProxyCascade(targetUrl, label) {
+      const proxies = [
+        {
+          name: 'AllOrigins',
+          buildUrl: (u) => `https://api.allorigins.win/get?url=${encodeURIComponent(u)}`,
+          extractHtml: async (res) => {
+            const json = await res.json();
+            return json && json.contents ? json.contents : '';
+          }
+        },
+        {
+          name: 'CorsProxy.io',
+          buildUrl: (u) => `https://corsproxy.io/?${encodeURIComponent(u)}`,
+          extractHtml: async (res) => await res.text()
+        }
+      ];
+
+      for (const proxy of proxies) {
+        appendSyncStep('running', `Trying ${proxy.name} proxy for ${label}...`);
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 5000);
+          const resp = await fetch(proxy.buildUrl(targetUrl), { signal: controller.signal });
+          clearTimeout(timer);
+
+          if (!resp.ok) {
+            appendSyncStep('warn', `${proxy.name} returned HTTP ${resp.status} for ${label}.`);
+            continue;
+          }
+          const html = await proxy.extractHtml(resp);
+          if (!html || html.length < 200 || /403\s+Forbidden|Access\s+Denied/i.test(html.slice(0, 800))) {
+            appendSyncStep('warn', `${proxy.name}: Blocked by school firewall (e4education 403).`);
+            continue;
+          }
+          return html;
+        } catch (_) {
+          appendSyncStep('warn', `${proxy.name}: Timed out connecting to ${label}.`);
+        }
+      }
+      return '';
+    }
+
+    async function extractWithGeminiAI(rawContent, schoolHint, sourceLabel, sourceUrl, useWebSearchFallback = false) {
+      const savedKey = localStorage.getItem(STORAGE_KEY_GEMINI) || '';
+      if (!savedKey) throw new Error('No browser Gemini API key saved');
+
+      const attempts = useWebSearchFallback
+        ? [
+            { model: 'gemini-3-flash-preview', useSearch: true },
+            { model: 'gemini-3.1-flash-lite-preview', useSearch: true }
+          ]
+        : [
+            { model: 'gemini-3-flash-preview', useSearch: false },
+            { model: 'gemini-3.1-flash-lite-preview', useSearch: false }
+          ];
+
+      const prompt = useWebSearchFallback
+        ? `Search the web for the latest upcoming school calendar dates and newsletters for Heatherside Infant School (Fleet, Hampshire - Year 1 & Whole School) and Heatherside Junior School (Fleet, Hampshire - Year 3 & Whole School) on or after ${state.todayISO}.
+Return ONLY a valid JSON array (no markdown fences) where each object has keys: "school" ("Infant" or "Junior"), "yearGroup" ("Year 1", "Year 3", or "Whole School"), "date" ("YYYY-MM-DD"), "title", "actionType" ("Arbor / Scopay", "Bring / Wear", "Parent Attend", or "Info Only"), "actionText", and "notes".`
+        : `Extract upcoming actionable school calendar events for parents from this ${schoolHint} School communication.
 Ignore generic link titles like "Newsletter 5th March Sway Link" or "Go to this Sway". Only return real events with specific dates on or after ${state.todayISO}.
+Return ONLY a valid JSON array (no markdown fences) where each object has keys: "school" ("Infant" or "Junior"), "yearGroup" (e.g. "Year 1", "Year 3", "Whole School"), "date" ("YYYY-MM-DD"), "title", "actionType" ("Arbor / Scopay", "Bring / Wear", "Parent Attend", or "Info Only"), "actionText", and "notes".
 
 Source: ${sourceLabel} (${sourceUrl})
 Content:
 ${rawContent.slice(0, 14000)}`;
 
-      const payload = {
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: 'ARRAY',
-            items: {
-              type: 'OBJECT',
-              properties: {
-                school: { type: 'STRING', enum: ['Infant', 'Junior'] },
-                yearGroup: { type: 'STRING' },
-                date: { type: 'STRING' },
-                title: { type: 'STRING' },
-                actionType: { type: 'STRING', enum: ['Arbor / Scopay', 'Bring / Wear', 'Parent Attend', 'Info Only'] },
-                actionText: { type: 'STRING' },
-                notes: { type: 'STRING' }
-              },
-              required: ['school', 'yearGroup', 'date', 'title', 'actionType', 'actionText', 'notes']
-            }
-          }
-        }
-      };
+      let json = null;
+      let lastErr = 'Gemini API rate limit reached';
 
-      const res = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error('Gemini API unavailable');
-      const json = await res.json();
-      const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!text) return [];
-      const items = JSON.parse(text);
+      for (const attempt of attempts) {
+        appendSyncStep('running', `Querying ${attempt.model}${attempt.useSearch ? ' (Google Search grounding)' : ''}...`);
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${attempt.model}:generateContent?key=${savedKey}`;
+        const payload = {
+          contents: [{ parts: [{ text: prompt }] }],
+          ...(attempt.useSearch ? { tools: [{ google_search: {} }] } : {}),
+          generationConfig: { temperature: 0.1 }
+        };
+
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          json = await res.json();
+          break;
+        }
+
+        const errBody = await res.text().catch(() => '');
+        let apiMsg = '';
+        try {
+          const parsed = JSON.parse(errBody);
+          apiMsg = parsed?.error?.message || '';
+        } catch (_) {}
+
+        if (res.status === 429) {
+          lastErr = apiMsg
+            ? `Quota/rate limit (429): ${apiMsg}`
+            : `HTTP 429 rate/quota limit on ${attempt.model} (Google AI Studio free tier limits Google Search grounding calls).`;
+          appendSyncStep('warn', `${attempt.model} hit 429 quota limit — trying fallback...`);
+          await new Promise(r => setTimeout(r, 900));
+          continue;
+        }
+
+        if (res.status === 404) {
+          lastErr = `Model ${attempt.model} unavailable (404)`;
+          appendSyncStep('warn', `${attempt.model} unavailable (404) — trying next model...`);
+          continue;
+        }
+
+        throw new Error(`HTTP ${res.status} on ${attempt.model}${apiMsg ? ': ' + apiMsg : ''}`);
+      }
+
+      if (!json) {
+        if (useWebSearchFallback) {
+          appendSyncStep('info', 'Tip: Free-tier Google Search grounding has a strict daily cap in Google AI Studio. Pasting email/Sway text below uses standard Gemini text extraction (much higher quota) or works offline with 0 quota.');
+        }
+        throw new Error(lastErr);
+      }
+
+      const parts = json?.candidates?.[0]?.content?.parts || [];
+      const rawText = parts.map(p => p.text || '').join('\n').trim();
+      const cleaned = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      const startIdx = cleaned.indexOf('[');
+      const endIdx = cleaned.lastIndexOf(']');
+      if (startIdx === -1 || endIdx === -1) return [];
+
+      const items = JSON.parse(cleaned.slice(startIdx, endIdx + 1));
       return items
-        .filter(item => item.date >= state.todayISO && !isNoiseNewsletterLink(item.title))
+        .filter(item => item.date && item.title && item.date >= state.todayISO && !isNoiseNewsletterLink(item.title))
         .map((item, idx) => ({
           syncId: `gemini-${Date.now()}-${idx}`,
-          school: item.school || schoolHint,
+          school: item.school === 'Infant' ? 'Infant' : (item.school === 'Junior' ? 'Junior' : schoolHint),
           yearGroup: item.yearGroup || 'Whole School',
           date: item.date,
           title: item.title,
@@ -1496,87 +1677,9 @@ ${rawContent.slice(0, 14000)}`;
           notes: item.notes || '',
           sourceType: 'newsletter',
           newsletterLabel: sourceLabel,
-          newsletterUrl: sourceUrl,
+          newsletterUrl: item.school === 'Infant' ? state.infantNewsletterUrl : sourceUrl,
           selected: isRelevantToMyChildren(item)
         }));
-    }
-
-    async function fetchLiveSchoolUpdates() {
-      const found = [];
-      const existingSignatures = new Set([
-        ...state.events.map(getEventSignature),
-        ...state.archivedSignatures
-      ]);
-
-      const targets = [
-        { school: 'Infant', url: state.infantNewsletterUrl, label: 'Infant Live Calendar' },
-        { school: 'Junior', url: state.juniorNewsletterUrl, label: 'Junior Live Newsletters' }
-      ];
-
-      let anyLiveFetched = false;
-
-      for (const target of targets) {
-        try {
-          const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(target.url)}`;
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 4500);
-          const resp = await fetch(proxyUrl, { signal: controller.signal });
-          clearTimeout(timer);
-          if (!resp.ok) continue;
-
-          const data = await resp.json();
-          if (!data || !data.contents) continue;
-          anyLiveFetched = true;
-
-          const doc = new DOMParser().parseFromString(data.contents, 'text/html');
-          let contentText = doc.body ? doc.body.innerText : '';
-          let effectiveUrl = target.url;
-          let effectiveLabel = target.label;
-
-          if (target.school === 'Junior') {
-            const swayAnchor = Array.from(doc.querySelectorAll('a[href*="sway.cloud.microsoft"], a[href*="sway.office.com"]'))[0];
-            if (swayAnchor && swayAnchor.href) {
-              try {
-                const swayResp = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(swayAnchor.href)}`);
-                if (swayResp.ok) {
-                  const swayJson = await swayResp.json();
-                  if (swayJson && swayJson.contents) {
-                    const swayDoc = new DOMParser().parseFromString(swayJson.contents, 'text/html');
-                    contentText += '\n' + (swayDoc.body ? swayDoc.body.innerText : '');
-                    effectiveUrl = swayAnchor.href;
-                    effectiveLabel = 'Latest Junior Sway Newsletter';
-                  }
-                }
-              } catch (_) {}
-            }
-          }
-
-          let candidates = [];
-          try {
-            candidates = await extractWithGeminiAI(contentText, target.school, effectiveLabel, effectiveUrl);
-          } catch (_) {
-            const textBlocks = Array.from(doc.querySelectorAll('li, p, h3, h4, .calendar-event, .event-title'))
-              .map(el => el.textContent.replace(/\s+/g, ' ').trim())
-              .filter(t => t.length > 12 && t.length < 180 && !isNoiseNewsletterLink(t));
-            for (const block of textBlocks) {
-              candidates.push(...extractCandidatesFromText(block, target.school, 'newsletter', effectiveUrl));
-            }
-          }
-
-          for (const c of candidates) {
-            if (c.date < state.todayISO || isNoiseNewsletterLink(c.title)) continue;
-            const sig = getEventSignature(c);
-            if (!existingSignatures.has(sig)) {
-              existingSignatures.add(sig);
-              found.push(c);
-            }
-          }
-        } catch (_) {
-          // Network or proxy timeout
-        }
-      }
-
-      return { found, anyLiveFetched };
     }
 
     async function runAutomatedFetch() {
@@ -1586,32 +1689,158 @@ ${rawContent.slice(0, 14000)}`;
 
       btn.disabled = true;
       spinner.classList.add('animate-spin');
-      label.textContent = 'Checking feeds...';
+      label.textContent = 'Syncing...';
 
-      await loadRepoFeedIfPresent();
-      const { found, anyLiveFetched } = await fetchLiveSchoolUpdates();
+      resetSyncProgressUI();
+      openSyncReviewModal(false);
 
-      const existingQueued = new Set(state.fetchedCandidates.map(getEventSignature));
-      for (const item of found) {
-        const sig = getEventSignature(item);
-        if (!existingQueued.has(sig)) {
-          existingQueued.add(sig);
-          state.fetchedCandidates.push(item);
+      const existingSignatures = new Set([
+        ...state.events.map(getEventSignature),
+        ...state.archivedSignatures,
+        ...state.fetchedCandidates.map(getEventSignature)
+      ]);
+
+      let anyLiveFetched = false;
+      let newlyQueued = 0;
+
+      // Step 1: Check ./events.json in the repository if hosted on GitHub Pages
+      appendSyncStep('running', 'Checking repository feed (./events.json)...');
+      try {
+        const repoRes = await fetch(`./events.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (repoRes.ok) {
+          const payload = await repoRes.json();
+          const list = Array.isArray(payload) ? payload : (payload.events || []);
+          let repoCount = 0;
+          list.forEach((item, idx) => {
+            if (!item.date || !item.title || item.date < state.todayISO || isNoiseNewsletterLink(item.title)) return;
+            const sig = getEventSignature(item);
+            if (!existingSignatures.has(sig)) {
+              existingSignatures.add(sig);
+              state.fetchedCandidates.push({
+                syncId: `repo-${Date.now()}-${idx}`,
+                school: item.school || 'Junior',
+                yearGroup: item.yearGroup || 'Whole School',
+                date: item.date,
+                title: item.title,
+                actionType: item.actionType || 'Info Only',
+                actionText: item.actionText || '',
+                notes: item.notes || '',
+                sourceType: item.sourceType || 'newsletter',
+                newsletterLabel: item.newsletterLabel || 'GitHub Feed',
+                newsletterUrl: item.newsletterUrl || state.juniorNewsletterUrl,
+                selected: isRelevantToMyChildren(item)
+              });
+              repoCount++;
+              newlyQueued++;
+            }
+          });
+          anyLiveFetched = true;
+          appendSyncStep('ok', `Repository ./events.json loaded (${repoCount} new event${repoCount === 1 ? '' : 's'} queued).`);
+          renderFetchedCandidates();
+        } else {
+          appendSyncStep('info', 'Repository ./events.json not present yet — checking live school URLs.');
         }
+      } catch (_) {
+        appendSyncStep('info', 'Repository ./events.json not available in local preview — checking live school URLs.');
       }
+
+      // Step 2: Try proxy cascade on both Heatherside websites
+      const targets = [
+        { school: 'Infant', url: state.infantNewsletterUrl, label: 'Heatherside Infant Calendar' },
+        { school: 'Junior', url: state.juniorNewsletterUrl, label: 'Heatherside Junior Newsletters Hub' }
+      ];
+
+      for (const target of targets) {
+        const html = await fetchHtmlViaProxyCascade(target.url, target.label);
+        if (!html) continue;
+
+        anyLiveFetched = true;
+        appendSyncStep('ok', `Downloaded ${target.label} (${html.length.toLocaleString()} chars).`);
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        let contentText = doc.body ? doc.body.innerText : '';
+        let effectiveUrl = target.url;
+        let effectiveLabel = target.label;
+
+        if (target.school === 'Junior') {
+          const swayAnchor = Array.from(doc.querySelectorAll('a[href*="sway.cloud.microsoft"], a[href*="sway.office.com"]'))[0];
+          if (swayAnchor && swayAnchor.href) {
+            appendSyncStep('running', `Found latest Sway link — fetching newsletter contents...`);
+            const swayHtml = await fetchHtmlViaProxyCascade(swayAnchor.href, 'Latest Junior Sway');
+            if (swayHtml) {
+              const swayDoc = new DOMParser().parseFromString(swayHtml, 'text/html');
+              contentText += '\n' + (swayDoc.body ? swayDoc.body.innerText : '');
+              effectiveUrl = swayAnchor.href;
+              effectiveLabel = 'Latest Junior Sway Newsletter';
+            }
+          }
+        }
+
+        let candidates = [];
+        try {
+          candidates = await extractWithGeminiAI(contentText, target.school, effectiveLabel, effectiveUrl, false);
+        } catch (_) {
+          const blocks = Array.from(doc.querySelectorAll('li, p, h3, h4, .calendar-event, .event-title'))
+            .map(el => el.textContent.replace(/\s+/g, ' ').trim())
+            .filter(t => t.length > 12 && t.length < 180 && !isNoiseNewsletterLink(t));
+          for (const block of blocks) {
+            candidates.push(...extractCandidatesFromText(block, target.school, 'newsletter', effectiveUrl));
+          }
+        }
+
+        let targetAdded = 0;
+        for (const c of candidates) {
+          if (c.date < state.todayISO || isNoiseNewsletterLink(c.title)) continue;
+          const sig = getEventSignature(c);
+          if (!existingSignatures.has(sig)) {
+            existingSignatures.add(sig);
+            state.fetchedCandidates.push(c);
+            targetAdded++;
+            newlyQueued++;
+          }
+        }
+        appendSyncStep('ok', `Extracted ${targetAdded} new event${targetAdded === 1 ? '' : 's'} from ${effectiveLabel}.`);
+        renderFetchedCandidates();
+      }
+
+      // Step 3: If school firewalls blocked proxies and a browser Gemini key is saved, use Gemini Search grounding
+      const savedGeminiKey = localStorage.getItem(STORAGE_KEY_GEMINI) || '';
+      if (!anyLiveFetched && savedGeminiKey) {
+        appendSyncStep('info', 'Direct proxies blocked by school firewall — falling back to Gemini + Google Search...');
+        try {
+          const aiResults = await extractWithGeminiAI('', 'Junior', 'Gemini Search Grounding', state.juniorNewsletterUrl, true);
+          let aiAdded = 0;
+          for (const c of aiResults) {
+            const sig = getEventSignature(c);
+            if (!existingSignatures.has(sig)) {
+              existingSignatures.add(sig);
+              state.fetchedCandidates.push(c);
+              aiAdded++;
+              newlyQueued++;
+            }
+          }
+          anyLiveFetched = true;
+          appendSyncStep('ok', `Gemini Search found ${aiAdded} new upcoming event${aiAdded === 1 ? '' : 's'}.`);
+          renderFetchedCandidates();
+        } catch (err) {
+          appendSyncStep('warn', `Gemini Search fallback error: ${err.message}`);
+        }
+      } else if (!anyLiveFetched && !savedGeminiKey) {
+        appendSyncStep('info', 'Tip: Click "Gemini Key" above to enable Google Search fallback, or paste email/Sway text below.');
+      }
+
+      finishSyncProgressUI(newlyQueued, anyLiveFetched);
+      openSyncReviewModal(anyLiveFetched);
 
       btn.disabled = false;
       spinner.classList.remove('animate-spin');
       label.textContent = 'Sync Live & Import';
-
-      openSyncReviewModal(anyLiveFetched);
     }
 
     function extractCandidatesFromText(rawText, schoolOverride, sourceType, subjectOrUrl) {
       const lines = rawText
         .split(/\n+/)
         .map(l => l.trim())
-        .filter(l => l.length > 4 && !isNoiseNewsletterLink(l));
+        .filter(l => l.length > 4);
 
       if (lines.length === 0) return [];
 
@@ -1899,15 +2128,6 @@ ${rawContent.slice(0, 14000)}`;
         renderTimeline();
       });
 
-      // Reset to Scraped Dual-School Schedule (respects archived items)
-      document.getElementById('resetScrapedBtn').addEventListener('click', () => {
-        state.events = getAllScrapedEvents().filter(e => !state.archivedSignatures.has(getEventSignature(e)));
-        state.expandedIds.clear();
-        saveEvents();
-        renderAll();
-        showToast('Loaded scraped Infant & Junior schedules');
-      });
-
       // Archive Modal Handlers
       const closeArchiveModal = () => document.getElementById('archiveModal').classList.add('hidden');
       document.getElementById('openArchiveBtn').addEventListener('click', () => {
@@ -1926,24 +2146,94 @@ ${rawContent.slice(0, 14000)}`;
         showToast('Archive cleared');
       });
 
+      // Reset to Scraped Dual-School Schedule
+      document.getElementById('resetScrapedBtn').addEventListener('click', () => {
+        state.events = getAllScrapedEvents().filter(e => !state.archivedSignatures.has(getEventSignature(e)));
+        state.expandedIds.clear();
+        saveEvents();
+        renderAll();
+        showToast('Loaded scraped Infant & Junior schedules');
+      });
+
       // Automated Sync & Import Button
       document.getElementById('syncEventsBtn').addEventListener('click', runAutomatedFetch);
 
-      // Parse pasted email/newsletter text into review candidates
-      document.getElementById('parsePastedBtn').addEventListener('click', () => {
+      // Browser Gemini API Key Drawer Controls
+      document.getElementById('toggleGeminiKeyBtn').addEventListener('click', () => {
+        document.getElementById('geminiKeyDrawer').classList.toggle('hidden');
+      });
+      document.getElementById('saveBrowserGeminiKeyBtn').addEventListener('click', () => {
+        const val = document.getElementById('browserGeminiKeyInput').value.trim();
+        if (!val) {
+          showToast('Enter a Gemini API key first');
+          return;
+        }
+        localStorage.setItem(STORAGE_KEY_GEMINI, val);
+        document.getElementById('geminiKeyDrawer').classList.add('hidden');
+        showToast('Gemini API key saved locally');
+        runAutomatedFetch();
+      });
+      document.getElementById('clearBrowserGeminiKeyBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY_GEMINI);
+        document.getElementById('browserGeminiKeyInput').value = '';
+        showToast('Cleared saved Gemini API key');
+      });
+
+      // Parse pasted email/newsletter text into review candidates (uses Gemini AI if key is saved, otherwise local parser)
+      document.getElementById('parsePastedBtn').addEventListener('click', async () => {
         const rawText = document.getElementById('rawCommsInput').value;
         if (!rawText.trim()) {
           showToast('Paste an email or newsletter snippet first');
           return;
         }
+        const parseBtn = document.getElementById('parsePastedBtn');
         const schoolOverride = document.getElementById('importSchoolSelect').value;
         const sourceType = document.getElementById('importSourceSelect').value;
         const subjectOrUrl = document.getElementById('importSubjectOrUrlInput').value.trim();
 
-        const extracted = extractCandidatesFromText(rawText, schoolOverride, sourceType, subjectOrUrl);
+        const schoolHint = schoolOverride === 'auto'
+          ? (/\binfant|\byear\s*1\b|\by1\b/i.test(`${rawText} ${subjectOrUrl}`) ? 'Infant' : 'Junior')
+          : schoolOverride;
+
+        parseBtn.disabled = true;
+        parseBtn.textContent = 'Extracting...';
+
+        let extracted = [];
+        const savedKey = localStorage.getItem(STORAGE_KEY_GEMINI) || '';
+        if (savedKey) {
+          try {
+            appendSyncStep('running', 'Using Gemini 3 Flash (text mode) to parse pasted communication...');
+            extracted = await extractWithGeminiAI(
+              rawText,
+              schoolHint,
+              sourceType === 'email' ? 'Parent Email' : 'Sway Newsletter',
+              subjectOrUrl || (schoolHint === 'Infant' ? state.infantNewsletterUrl : state.juniorNewsletterUrl),
+              false
+            );
+            if (sourceType === 'email') {
+              extracted.forEach(item => {
+                item.sourceType = 'email';
+                item.emailSubject = subjectOrUrl || item.title;
+                item.emailSender = item.school === 'Infant'
+                  ? 'adminoffice@heatherside-inf.hants.sch.uk'
+                  : 'adminoffice@heatherside-jun.hants.sch.uk';
+                item.emailReceived = formatDisplayDate(state.todayISO);
+              });
+            }
+            appendSyncStep('ok', `Gemini AI extracted ${extracted.length} structured event${extracted.length === 1 ? '' : 's'}.`);
+          } catch (err) {
+            appendSyncStep('warn', `Gemini text parse fell back to local parser (${err.message})`);
+            extracted = extractCandidatesFromText(rawText, schoolOverride, sourceType, subjectOrUrl);
+          }
+        } else {
+          extracted = extractCandidatesFromText(rawText, schoolOverride, sourceType, subjectOrUrl);
+        }
+
         state.fetchedCandidates.push(...extracted);
         document.getElementById('rawCommsInput').value = '';
         renderFetchedCandidates();
+        parseBtn.disabled = false;
+        parseBtn.textContent = 'Extract to Review List';
         showToast(`Extracted ${extracted.length} item${extracted.length === 1 ? '' : 's'} for review`);
       });
 
