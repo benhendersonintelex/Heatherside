@@ -193,7 +193,7 @@
               <h2 class="text-sm sm:text-base font-bold text-slate-900">Import &amp; Review Events</h2>
               <span id="fetchedCountPill" class="px-2 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-900">0 ready</span>
             </div>
-            <p class="text-[11px] text-slate-500 mt-0.5">Live-checks school pages &amp; parses pasted email/newsletter text</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Checks your GitHub Gemini feed (./events.json) &amp; parses pasted emails/Sways</p>
           </div>
           <button id="closeSyncModalBtn" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -215,44 +215,9 @@
                 <span id="syncProgressDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                 <span id="syncProgressHeadline" class="text-xs font-semibold text-white">Initializing sync pipeline...</span>
               </div>
-              <div class="flex items-center gap-1.5">
-                <span id="syncEnginePill" class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
-                  Engine: Checking...
-                </span>
-                <button
-                  id="toggleGeminiKeyBtn"
-                  type="button"
-                  class="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer"
-                >
-                  Gemini Key
-                </button>
-              </div>
-            </div>
-
-            <!-- Collapsible Browser Gemini API Key Bar (bypasses school firewall via Google Search grounding) -->
-            <div id="geminiKeyDrawer" class="hidden pt-1.5 pb-0.5 border-t border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
-              <input
-                id="browserGeminiKeyInput"
-                type="password"
-                placeholder="Paste Google AI Studio GEMINI_API_KEY (saved locally in browser)..."
-                class="flex-1 rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1 text-[11px] font-mono text-white placeholder-slate-400 focus:outline-none focus:border-indigo-400"
-              />
-              <div class="flex items-center gap-1.5">
-                <button
-                  id="saveBrowserGeminiKeyBtn"
-                  type="button"
-                  class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold cursor-pointer"
-                >
-                  Save &amp; Re-Sync
-                </button>
-                <button
-                  id="clearBrowserGeminiKeyBtn"
-                  type="button"
-                  class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] cursor-pointer"
-                >
-                  Clear
-                </button>
-              </div>
+              <span id="syncEnginePill" class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                GitHub Gemini Feed (events.json)
+              </span>
             </div>
 
             <ul id="syncStepsList" class="space-y-1 text-[11px] font-mono text-slate-300 max-h-32 overflow-y-auto">
@@ -264,7 +229,7 @@
           <div class="px-4 pt-3 pb-2.5 space-y-2 border-b border-slate-100 bg-slate-50/40">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <label for="rawCommsInput" class="text-xs font-semibold text-slate-700">
-                Paste Email or Sway Newsletter Text to Extract Events:
+                Paste Parent Email or Sway Newsletter Text to Extract Events:
               </label>
               <div class="flex items-center gap-1.5 text-xs">
                 <select id="importSchoolSelect" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-800">
@@ -319,7 +284,7 @@
             <div id="emptyFetchState" class="py-4 text-center space-y-1">
               <p class="text-xs sm:text-sm font-semibold text-slate-800">No new items queued for review yet</p>
               <p class="text-xs text-slate-500 max-w-md mx-auto">
-                Live school website feeds are checked automatically when you open this dialog, or paste any parent email / Sway text above to extract dates and actions.
+                Your GitHub Action updates <code class="font-mono">events.json</code> automatically each weekday morning, or paste any parent email / Sway text above to extract dates and actions.
               </p>
             </div>
           </div>
@@ -346,7 +311,7 @@
         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
           <div>
             <h2 class="text-base sm:text-lg font-bold text-slate-900">Host on GitHub Pages with Daily Auto-Updates</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Always uses your real system date + optional daily Gemini GitHub Action scraper</p>
+            <p class="text-xs text-slate-500 mt-0.5">Always uses your real system date + daily Gemini GitHub Action scraper</p>
           </div>
           <button id="closeGithubModalBtn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -380,7 +345,7 @@
               </button>
             </div>
             <p class="text-xs text-slate-600">
-              Add a repository secret named <code class="font-mono text-slate-800">GEMINI_API_KEY</code> (from Google AI Studio) and add <code class="font-mono text-slate-800">scrape_schools.py</code> + <code class="font-mono text-slate-800">.github/workflows/daily-scrape.yml</code> to update <code class="font-mono text-slate-800">events.json</code> every weekday at 7:00 AM:
+              Add a repository secret named <code class="font-mono text-slate-800">GEMINI_API_KEY</code> under <strong>Settings &rarr; Secrets and variables &rarr; Actions</strong>, and commit <code class="font-mono text-slate-800">scrape_schools.py</code> + <code class="font-mono text-slate-800">.github/workflows/daily-scrape.yml</code>:
             </p>
             <pre id="workflowYamlCode" class="bg-slate-900 text-slate-100 rounded-xl p-3 text-[11px] font-mono overflow-x-auto leading-relaxed">name: Daily Heatherside School Scraper
 on:
@@ -397,7 +362,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install requests beautifulsoup4
+      - run: pip install requests
       - name: Run Gemini School Scraper
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -489,7 +454,6 @@ jobs:
     const STORAGE_KEY_PREFS     = 'heatherside_dual_prefs_v8';
     const STORAGE_KEY_INF_URL   = 'heatherside_infant_newsletter_url_v8';
     const STORAGE_KEY_JUN_URL   = 'heatherside_junior_newsletter_url_v8';
-    const STORAGE_KEY_GEMINI    = 'heatherside_gemini_api_key_v8';
 
     const DEFAULT_INFANT_URL    = 'https://www.heathersideinfantschool.co.uk/calendar/?calid=1&pid=6&viewid=1';
     const JUNIOR_SWAY_HUB_URL   = 'https://www.heatherside-jun.hants.sch.uk/page/?title=Newsletters+and+Whole+School+Events&pid=30';
@@ -501,6 +465,9 @@ jobs:
       'Junior:Whole School'
     ]);
 
+    // =========================================================================
+    // DATE HELPERS (LOCAL TIMEZONE SAFE)
+    // =========================================================================
     function getSystemTodayISO() {
       const now = new Date();
       const y = now.getFullYear();
@@ -514,9 +481,9 @@ jobs:
       return new Date(y, (m || 1) - 1, d || 1);
     }
 
-    function addDays(isoStr, days) {
+    function addDays(isoStr, daysToAdd) {
       const dt = parseISODate(isoStr);
-      dt.setDate(dt.getDate() + days);
+      dt.setDate(dt.getDate() + daysToAdd);
       const y = dt.getFullYear();
       const m = String(dt.getMonth() + 1).padStart(2, '0');
       const d = String(dt.getDate()).padStart(2, '0');
@@ -532,18 +499,46 @@ jobs:
       });
     }
 
-    // Verified baseline events scraped from Heatherside Infant & Junior calendars/letters
+    function formatLongDayHeading(isoStr) {
+      return parseISODate(isoStr).toLocaleDateString('en-GB', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'short'
+      });
+    }
+
+    function formatShortDate(isoStr) {
+      return parseISODate(isoStr).toLocaleDateString('en-GB', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short'
+      });
+    }
+
+    function getNextWeekBounds(todayISO) {
+      const today = parseISODate(todayISO);
+      const dayOfWeek = today.getDay(); // 0=Sun..6=Sat
+      const daysUntilNextMon = dayOfWeek === 0 ? 1 : (8 - dayOfWeek);
+      const nextMon = addDays(todayISO, daysUntilNextMon);
+      const nextFri = addDays(nextMon, 4);
+      const nextSun = addDays(nextMon, 6);
+      return { nextMon, nextFri, nextSun };
+    }
+
+    // =========================================================================
+    // SCRAPED BASELINE SCHEDULE (INFANT Y1 + JUNIOR Y3)
+    // =========================================================================
     function getAllScrapedEvents() {
       return [
         {
-          id: 'ev-inf-1',
+          id: 'ev-inf-dec10',
           school: 'Infant',
           yearGroup: 'Year 1',
           date: '2026-12-10',
           title: 'Y1 Christmas Performance 2 (1:45pm – 3:00pm)',
           actionType: 'Parent Attend',
-          actionText: 'Bring pre-issued performance tickets',
-          notes: 'Afternoon Year 1 Christmas performance in the Infant school hall.',
+          actionText: 'Bring pre-issued tickets @ 1:45pm',
+          notes: 'Afternoon Year 1 Christmas performance in the Infant Hall. Tickets were allocated in advance.',
           sourceType: 'newsletter',
           newsletterLabel: 'Infant Calendar',
           newsletterUrl: DEFAULT_INFANT_URL,
@@ -551,14 +546,14 @@ jobs:
           dismissed: false
         },
         {
-          id: 'ev-inf-2',
+          id: 'ev-inf-dec11',
           school: 'Infant',
           yearGroup: 'Whole School',
           date: '2026-12-11',
           title: 'Panto in School – Cinderella',
           actionType: 'Info Only',
           actionText: '',
-          notes: 'In-school pantomime performance for all Infant children during the school day.',
+          notes: 'Visiting theatre company performing Cinderella in school for all Infant classes.',
           sourceType: 'newsletter',
           newsletterLabel: 'Infant Calendar',
           newsletterUrl: DEFAULT_INFANT_URL,
@@ -566,74 +561,104 @@ jobs:
           dismissed: false
         },
         {
-          id: 'ev-jun-1',
+          id: 'ev-jun-dec14',
           school: 'Junior',
           yearGroup: 'Year 3',
           date: '2026-12-14',
-          title: 'Year 3 Christmas Presentation to Parents @ 9:00am',
+          title: 'Year 3 Christmas Presentation to Parents (9:00am)',
           actionType: 'Parent Attend',
-          actionText: '1 adult per child · bring charity coins',
-          notes: 'Approx. 30 mins in the hall (no booking required; enter via back hall doors). Cash collection at the end for House Charities.',
+          actionText: '1 adult per child (enter via back hall doors)',
+          notes: 'Starts 9:00am (~30 mins). No booking required — 1 adult per child. Bring coins/notes for the House Charities collection.',
           sourceType: 'newsletter',
-          newsletterLabel: 'Junior Christmas Letter',
+          newsletterLabel: 'Junior Christmas Letter / Sway',
           newsletterUrl: JUNIOR_SWAY_HUB_URL,
           done: false,
           dismissed: false
         },
         {
-          id: 'ev-inf-3',
+          id: 'ev-inf-dec16',
           school: 'Infant',
           yearGroup: 'Whole School',
           date: '2026-12-16',
-          title: 'Infant Christmas Jumper & Lunch Day',
+          title: 'Christmas Jumper & Christmas Lunch Day',
           actionType: 'Bring / Wear',
           actionText: 'Wear Christmas jumper with uniform',
-          notes: 'Whole-school Christmas jumper & pre-booked festive lunch day at Heatherside Infant School.',
+          notes: 'Whole-school Christmas lunch (pre-booked via school kitchen) and festive jumper day.',
           sourceType: 'newsletter',
-          newsletterLabel: 'Infant Diary Dates',
+          newsletterLabel: 'Infant Calendar',
           newsletterUrl: DEFAULT_INFANT_URL,
           done: false,
           dismissed: false
         },
         {
-          id: 'ev-jun-2',
+          id: 'ev-jun-dec16',
           school: 'Junior',
           yearGroup: 'Whole School',
           date: '2026-12-16',
-          title: 'Junior Christmas Lunch & Christmas Jumper Day',
+          title: 'Christmas Lunch & Christmas Jumper Day',
           actionType: 'Bring / Wear',
-          actionText: 'Festive jumper + school trousers/skirt',
+          actionText: 'Festive jumper/top with school trousers/skirt',
           notes: 'Festive jumper, hat, tights or sparkly top worn with normal school trousers/skirts and school shoes (no jeans or general mufti).',
           sourceType: 'newsletter',
-          newsletterLabel: 'Junior Christmas Letter',
+          newsletterLabel: 'Junior Newsletter / Sway',
           newsletterUrl: JUNIOR_SWAY_HUB_URL,
           done: false,
           dismissed: false
         },
         {
-          id: 'ev-jun-3',
+          id: 'ev-inf-dec16-y2',
+          school: 'Infant',
+          yearGroup: 'Year 2',
+          date: '2026-12-16',
+          title: 'Y2 Carols around the Tree (3:30pm)',
+          actionType: 'Info Only',
+          actionText: '',
+          notes: 'Year 2 parents & carers invited to Carols around the Tree after school.',
+          sourceType: 'newsletter',
+          newsletterLabel: 'Infant Calendar',
+          newsletterUrl: DEFAULT_INFANT_URL,
+          done: false,
+          dismissed: false
+        },
+        {
+          id: 'ev-jun-dec17-post',
           school: 'Junior',
           yearGroup: 'Whole School',
           date: '2026-12-17',
-          title: 'Last Day for School Christmas Post Box & Winning House DVD',
+          title: 'Last Day for School Christmas Post Box',
           actionType: 'Bring / Wear',
-          actionText: 'Full name & class on Christmas cards',
-          notes: 'Cards must include full name and class on the front and be posted during morning registration (not before school via the front door). Winning House DVD in the afternoon.',
+          actionText: 'Write full name & class on envelopes',
+          notes: 'Cards must show recipient full name and class and be posted during morning registration (not via the front door before school).',
           sourceType: 'newsletter',
-          newsletterLabel: 'Junior Christmas Letter',
+          newsletterLabel: 'Junior Newsletter / Sway',
           newsletterUrl: JUNIOR_SWAY_HUB_URL,
           done: false,
           dismissed: false
         },
         {
-          id: 'ev-inf-4',
+          id: 'ev-jun-dec17-dvd',
+          school: 'Junior',
+          yearGroup: 'Whole School',
+          date: '2026-12-17',
+          title: 'Winning House DVD Afternoon',
+          actionType: 'Info Only',
+          actionText: '',
+          notes: 'Afternoon reward session for the autumn term winning house.',
+          sourceType: 'newsletter',
+          newsletterLabel: 'Junior Newsletter / Sway',
+          newsletterUrl: JUNIOR_SWAY_HUB_URL,
+          done: false,
+          dismissed: false
+        },
+        {
+          id: 'ev-inf-dec18',
           school: 'Infant',
           yearGroup: 'Whole School',
           date: '2026-12-18',
-          title: 'Infant Break Up for Christmas — End of Autumn Term',
+          title: 'End of Autumn Term — Break Up for Christmas',
           actionType: 'Info Only',
           actionText: '',
-          notes: 'Last day of the Autumn Term at Heatherside Infant School.',
+          notes: 'Final day of Autumn Term at Heatherside Infant School.',
           sourceType: 'newsletter',
           newsletterLabel: 'Infant Term Dates',
           newsletterUrl: DEFAULT_INFANT_URL,
@@ -641,14 +666,14 @@ jobs:
           dismissed: false
         },
         {
-          id: 'ev-jun-4',
+          id: 'ev-jun-dec18',
           school: 'Junior',
           yearGroup: 'Whole School',
           date: '2026-12-18',
-          title: 'Junior End of Autumn Term — Break Up @ 3:05pm',
+          title: 'End of Autumn Term — Break Up for Christmas (3:05pm)',
           actionType: 'Info Only',
           actionText: '',
-          notes: 'Normal 3:05pm finish for the Christmas holidays at Heatherside Junior School.',
+          notes: 'Final day of Autumn Term at Heatherside Junior School.',
           sourceType: 'newsletter',
           newsletterLabel: 'Junior Term Dates',
           newsletterUrl: JUNIOR_SWAY_HUB_URL,
@@ -656,14 +681,14 @@ jobs:
           dismissed: false
         },
         {
-          id: 'ev-inf-5',
+          id: 'ev-inf-jan04',
           school: 'Infant',
           yearGroup: 'Whole School',
           date: '2027-01-04',
-          title: 'Infant Spring Term Starts — First Day Back',
+          title: 'Spring Term Starts — Return to School',
           actionType: 'Info Only',
           actionText: '',
-          notes: 'Children return to Heatherside Infant School for the Spring Term.',
+          notes: 'First day back after the Christmas break.',
           sourceType: 'newsletter',
           newsletterLabel: 'Infant Term Dates',
           newsletterUrl: DEFAULT_INFANT_URL,
@@ -671,14 +696,14 @@ jobs:
           dismissed: false
         },
         {
-          id: 'ev-jun-5',
+          id: 'ev-jun-jan04',
           school: 'Junior',
           yearGroup: 'Whole School',
           date: '2027-01-04',
-          title: 'Junior Spring Term Starts — First Day Back',
+          title: 'Spring Term Starts — First Day Back',
           actionType: 'Info Only',
           actionText: '',
-          notes: 'Children return to Heatherside Junior School for the Spring Term.',
+          notes: 'First day back for Spring Term at Heatherside Junior School.',
           sourceType: 'newsletter',
           newsletterLabel: 'Junior Term Dates',
           newsletterUrl: JUNIOR_SWAY_HUB_URL,
@@ -688,6 +713,9 @@ jobs:
       ];
     }
 
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
     let state = {
       todayISO: getSystemTodayISO(),
       infantNewsletterUrl: DEFAULT_INFANT_URL,
@@ -697,7 +725,7 @@ jobs:
       archivedSignatures: new Set(),
       expandedIds: new Set(),
       prefs: {
-        schoolFilter: 'all_my_children',
+        schoolFilter: 'all_my_children', // 'all_my_children' | 'infant_y1' | 'junior_y3'
         actionOnly: false,
         showDismissed: false
       },
@@ -729,6 +757,7 @@ jobs:
       incomingList.forEach((item, idx) => {
         if (!item.date || !item.title || isNoiseNewsletterLink(item.title)) return;
         const key = getEventSignature(item);
+        // Never re-add items the user has archived or already has in their timeline
         if (!existingKeys.has(key) && !state.archivedSignatures.has(key)) {
           existingKeys.add(key);
           state.events.push({
@@ -765,10 +794,10 @@ jobs:
         const added = mergeIncomingEvents(list);
         if (added > 0) {
           renderAll();
-          showToast(`Synced ${added} new event${added === 1 ? '' : 's'} from repository feed`);
+          showToast(`Synced ${added} new event${added === 1 ? '' : 's'} from Gemini feed`);
         }
       } catch (_) {
-        // Optional events.json not present yet
+        // Optional events.json not present yet on static hosting — ignore silently
       }
     }
 
@@ -817,14 +846,6 @@ jobs:
       }
     }
 
-    function savePrefs() {
-      try {
-        localStorage.setItem(STORAGE_KEY_PREFS, JSON.stringify(state.prefs));
-      } catch (err) {
-        console.error('Failed saving preferences:', err);
-      }
-    }
-
     function saveArchive() {
       try {
         localStorage.setItem(STORAGE_KEY_ARCHIVE, JSON.stringify({
@@ -833,6 +854,14 @@ jobs:
         }));
       } catch (err) {
         console.error('Failed saving archive:', err);
+      }
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PREFS, JSON.stringify(state.prefs));
+      } catch (err) {
+        console.error('Failed saving prefs:', err);
       }
     }
 
@@ -897,7 +926,7 @@ jobs:
                   ${isInfant ? 'INFANT' : 'JUNIOR'} &middot; ${escapeHTML(ev.yearGroup)}
                 </span>
               </div>
-              <p class="text-xs sm:text-sm font-semibold text-slate-900 truncate">${escapeHTML(ev.title)}</p>
+              <p class="text-xs sm:text-sm font-semibold text-slate-900 break-words">${escapeHTML(ev.title)}</p>
             </div>
             <button
               type="button"
@@ -913,32 +942,6 @@ jobs:
       container.querySelectorAll('[data-restore-id]').forEach(btn => {
         btn.addEventListener('click', () => restoreArchivedEvent(btn.dataset.restoreId));
       });
-    }
-
-    function formatLongDayHeading(isoStr) {
-      return parseISODate(isoStr).toLocaleDateString('en-GB', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'short'
-      });
-    }
-
-    function formatShortDate(isoStr) {
-      return parseISODate(isoStr).toLocaleDateString('en-GB', {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'short'
-      });
-    }
-
-    function getNextWeekBounds(todayISO) {
-      const today = parseISODate(todayISO);
-      const dayOfWeek = today.getDay();
-      const daysUntilNextMon = dayOfWeek === 0 ? 1 : (8 - dayOfWeek);
-      const nextMon = addDays(todayISO, daysUntilNextMon);
-      const nextFri = addDays(nextMon, 4);
-      const nextSun = addDays(nextMon, 6);
-      return { nextMon, nextFri, nextSun };
     }
 
     // =========================================================================
@@ -976,17 +979,17 @@ jobs:
       const filters = [
         {
           id: 'all_my_children',
-          label: 'All (Infant Y1 + Junior Y3)',
+          label: 'All My Children (Infant Y1 + Junior Y3)',
           activeClass: 'bg-slate-900 text-white border-slate-900 shadow-2xs'
         },
         {
           id: 'infant_y1',
-          label: 'Infant (Y1)',
+          label: 'Infant School (Year 1)',
           activeClass: 'bg-teal-700 text-white border-teal-700 shadow-2xs'
         },
         {
           id: 'junior_y3',
-          label: 'Junior (Y3)',
+          label: 'Junior School (Year 3)',
           activeClass: 'bg-indigo-900 text-white border-indigo-900 shadow-2xs'
         }
       ];
@@ -1030,11 +1033,13 @@ jobs:
       const tomorrowISO = addDays(todayISO, 1);
       const { nextMon, nextFri, nextSun } = getNextWeekBounds(todayISO);
 
+      // Update Date Bar
       const isRealToday = todayISO === realTodayISO;
       document.getElementById('currentDateLabel').textContent = formatDisplayDate(todayISO);
       document.getElementById('liveTodayBadge').classList.toggle('hidden', !isRealToday);
       document.getElementById('resetDateBtn').classList.toggle('hidden', isRealToday);
 
+      // Filter events
       const filtered = state.events.filter(ev => {
         if (ev.date < todayISO) return false;
 
@@ -1043,9 +1048,11 @@ jobs:
 
         if (isHidden && !state.prefs.showDismissed) return false;
 
+        // School scope pill
         if (state.prefs.schoolFilter === 'infant_y1' && ev.school !== 'Infant') return false;
         if (state.prefs.schoolFilter === 'junior_y3' && ev.school !== 'Junior') return false;
 
+        // Action required filter
         if (state.prefs.actionOnly && ev.actionType === 'Info Only') return false;
 
         return true;
@@ -1056,6 +1063,7 @@ jobs:
         return a.school.localeCompare(b.school);
       });
 
+      // Summary counts
       const activeEvents = filtered.filter(e => !e.dismissed && isRelevantToMyChildren(e));
       const infantCount = activeEvents.filter(e => e.school === 'Infant').length;
       const juniorCount = activeEvents.filter(e => e.school === 'Junior').length;
@@ -1072,6 +1080,7 @@ jobs:
         <span class="text-amber-800 font-semibold">${pendingActions} action${pendingActions === 1 ? '' : 's'}</span>
       `;
 
+      // Chronological Buckets
       const buckets = [
         {
           key: 'today',
@@ -1131,8 +1140,16 @@ jobs:
           <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-2xs space-y-3">
             <h3 class="text-base font-bold text-slate-900">Your running order is empty</h3>
             <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
-              Click <strong>Sync Live &amp; Import</strong> above to paste parent emails or Sway newsletter text, or click <strong>Reset to Scraped Schedules</strong> in the footer.
+              Click <strong>Sync Live &amp; Import</strong> above to pull from your GitHub Gemini feed or paste parent emails / Sway newsletter updates.
             </p>
+            <div class="pt-1 flex items-center justify-center gap-2 flex-wrap text-xs">
+              <a href="${DEFAULT_INFANT_URL}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-teal-50 text-teal-900 border border-teal-200 font-semibold hover:bg-teal-100 transition">
+                Open Infant Website &nearr;
+              </a>
+              <a href="${JUNIOR_SWAY_HUB_URL}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-950 border border-indigo-200 font-semibold hover:bg-indigo-100 transition">
+                Open Junior Newsletters &nearr;
+              </a>
+            </div>
           </div>
         `;
         return;
@@ -1143,7 +1160,7 @@ jobs:
           <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-2xs">
             <h3 class="text-base font-bold text-slate-900">No events matching your current filters</h3>
             <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
-              Switch back to "All My Children (Infant Y1 + Junior Y3)" or uncheck "Action Required Only" to see everything scheduled.
+              Switch back to "All My Children (Infant Y1 + Junior Y3)" or uncheck "Action Only" to see everything scheduled.
             </p>
           </div>
         `;
@@ -1153,7 +1170,7 @@ jobs:
       container.innerHTML = visibleBuckets.map(bucket => {
         const cardsHtml = bucket.items.length > 0
           ? bucket.items.map(ev => renderEventCard(ev)).join('')
-          : `<div class="bg-white/70 border border-dashed border-slate-200 rounded-xl p-3 text-xs text-slate-400">
+          : `<div class="bg-white/70 border border-dashed border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-400">
                Nothing scheduled for ${bucket.badge.toLowerCase()}.
              </div>`;
 
@@ -1199,13 +1216,14 @@ jobs:
       const isOtherYear = !isRelevantToMyChildren(ev);
       const isMuted = ev.dismissed || isOtherYear;
 
+      // Full-card color coding: Teal palette for Infant School, Indigo palette for Junior School
       const cardSurface = isInfant
         ? (isDone
             ? 'bg-teal-50/45 border-teal-200/70 border-l-4 border-l-teal-500/60'
-            : 'bg-teal-50/90 hover:bg-teal-50 border-teal-300/90 border-l-4 border-l-teal-600 shadow-2xs')
+            : 'bg-teal-50/95 hover:bg-teal-50 border-teal-300/90 border-l-4 border-l-teal-600 shadow-2xs')
         : (isDone
             ? 'bg-indigo-50/45 border-indigo-200/70 border-l-4 border-l-indigo-500/60'
-            : 'bg-indigo-50/90 hover:bg-indigo-50 border-indigo-300/90 border-l-4 border-l-indigo-800 shadow-2xs');
+            : 'bg-indigo-50/95 hover:bg-indigo-50 border-indigo-300/90 border-l-4 border-l-indigo-800 shadow-2xs');
 
       const mutedOverlay = isMuted ? 'opacity-55' : '';
 
@@ -1215,15 +1233,16 @@ jobs:
       const schoolShortName = isInfant ? 'INFANT' : 'JUNIOR';
 
       const dateChipClass = isInfant
-        ? 'bg-white/90 text-teal-950 border border-teal-200'
-        : 'bg-white/90 text-indigo-950 border border-indigo-200';
+        ? 'bg-white/95 text-teal-950 border border-teal-200'
+        : 'bg-white/95 text-indigo-950 border border-indigo-200';
 
       const titleStyle = isDone ? 'line-through text-slate-400' : 'text-slate-900';
 
+      // Source Traceability Widget inside expandable drawer
       let sourceWidgetHtml = '';
       if (ev.sourceType === 'newsletter') {
         const targetUrl = ev.newsletterUrl || (isInfant ? state.infantNewsletterUrl : state.juniorNewsletterUrl);
-        const label = ev.newsletterLabel || (isInfant ? 'Infant Newsletter' : 'Junior Newsletters');
+        const label = ev.newsletterLabel || (isInfant ? 'Infant Newsletter' : 'Junior Newsletter / Sway');
         sourceWidgetHtml = `
           <div class="inline-flex items-center gap-1">
             <a
@@ -1301,24 +1320,27 @@ jobs:
       const detailsDividerClass = isInfant ? 'border-teal-200/80' : 'border-indigo-200/80';
 
       return `
-        <article data-id="${ev.id}" class="rounded-xl border ${cardSurface} ${mutedOverlay} px-2.5 py-2 transition">
-          <div class="flex items-start sm:items-center gap-2">
+        <article data-id="${ev.id}" class="rounded-xl border ${cardSurface} ${mutedOverlay} px-3 py-2 transition">
+          <!-- Compact Summary Row (Full Subject Never Truncated) -->
+          <div class="flex items-start sm:items-center gap-2.5">
+            <!-- Done Checkbox -->
             <button
               type="button"
               data-action="toggle-done"
               data-id="${ev.id}"
               title="${isDone ? 'Mark as not done yet' : 'Mark as Done'}"
-              class="mt-0.5 sm:mt-0 w-4.5 h-4.5 rounded border-2 flex items-center justify-center shrink-0 transition cursor-pointer ${
+              class="mt-0.5 sm:mt-0 w-4 h-4 rounded border-2 flex items-center justify-center shrink-0 transition cursor-pointer ${
                 isDone
                   ? 'bg-emerald-600 border-emerald-600 text-white'
                   : 'border-slate-400/80 hover:border-slate-700 bg-white text-transparent'
               }"
             >
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+              <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
               </svg>
             </button>
 
+            <!-- Clickable Compact Summary Area (toggles expand) -->
             <div
               data-action="toggle-expand"
               data-id="${ev.id}"
@@ -1332,33 +1354,34 @@ jobs:
                   ${formatShortDate(ev.date)}
                 </span>
 
-                <span class="inline-flex items-center text-[11px] font-bold px-1.5 py-0.5 rounded border ${schoolTagClass}">
+                <span class="inline-flex items-center text-[10px] font-bold px-1.5 py-0.5 rounded border ${schoolTagClass}">
                   ${schoolShortName} &middot; ${escapeHTML(ev.yearGroup.toUpperCase())}
                 </span>
 
                 ${isOtherYear ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">Other Year</span>` : ''}
               </div>
 
-              <div class="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
+              <div class="flex items-start sm:items-center justify-between gap-2 min-w-0 flex-1 flex-wrap">
                 <h3 class="text-xs sm:text-sm font-semibold leading-snug break-words ${titleStyle}">
                   ${escapeHTML(ev.title)}
                 </h3>
 
                 ${ev.actionText ? `
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold border shrink-0 ${getActionPillStyle(ev.actionType, isDone)}">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border shrink-0 ${getActionPillStyle(ev.actionType, isDone)}">
                     ${escapeHTML(ev.actionText)}
                   </span>
                 ` : ''}
               </div>
             </div>
 
-            <div class="flex items-center gap-0.5 shrink-0">
+            <!-- Compact Right Controls: Expand Details + Archive -->
+            <div class="flex items-center gap-1 shrink-0">
               <button
                 type="button"
                 data-action="toggle-expand"
                 data-id="${ev.id}"
                 aria-expanded="${isExpanded}"
-                class="inline-flex items-center gap-1 px-1.5 py-1 rounded-md text-[11px] font-semibold bg-white/85 hover:bg-white text-slate-700 border border-slate-300/80 transition cursor-pointer"
+                class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-white/85 hover:bg-white text-slate-700 border border-slate-300/80 transition cursor-pointer"
                 title="${isExpanded ? 'Collapse details' : 'Expand details'}"
               >
                 <span class="hidden sm:inline">${isExpanded ? 'Less' : 'Details'}</span>
@@ -1369,24 +1392,10 @@ jobs:
 
               <button
                 type="button"
-                data-action="toggle-dismiss"
-                data-id="${ev.id}"
-                title="${ev.dismissed ? 'Restore item' : 'Hide / Not relevant'}"
-                class="p-1 rounded-md text-slate-500 hover:text-slate-800 hover:bg-white/70 transition cursor-pointer text-[11px] font-medium"
-              >
-                ${ev.dismissed ? 'Restore' : `
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-                  </svg>
-                `}
-              </button>
-
-              <button
-                type="button"
                 data-action="archive"
                 data-id="${ev.id}"
                 title="Archive event (keeps it out of sight across refreshes)"
-                class="inline-flex items-center gap-1 px-1.5 py-1 rounded-md text-[11px] font-medium text-slate-600 hover:text-slate-900 hover:bg-white/80 transition cursor-pointer"
+                class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium text-slate-600 hover:text-slate-900 hover:bg-white/80 transition cursor-pointer"
               >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
@@ -1396,18 +1405,11 @@ jobs:
             </div>
           </div>
 
+          <!-- Expandable Details Drawer -->
           ${isExpanded ? `
             <div class="mt-2 pt-2 pl-6 border-t ${detailsDividerClass} space-y-2">
               ${ev.notes ? `<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHTML(ev.notes)}</p>` : ''}
-
               <div class="flex items-center gap-2 flex-wrap">
-                ${ev.actionText ? `
-                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-semibold border ${getActionPillStyle(ev.actionType, isDone)}">
-                    <span>${escapeHTML(ev.actionType)}:</span>
-                    <span>${escapeHTML(ev.actionText)}</span>
-                  </span>
-                ` : ''}
-
                 ${sourceWidgetHtml}
               </div>
             </div>
@@ -1417,28 +1419,10 @@ jobs:
     }
 
     function attachCardEventHandlers() {
-      document.querySelectorAll('[data-action="toggle-expand"]').forEach(el => {
-        const toggle = () => {
-          const id = el.dataset.id;
-          if (state.expandedIds.has(id)) {
-            state.expandedIds.delete(id);
-          } else {
-            state.expandedIds.add(id);
-          }
-          renderTimeline();
-        };
-        el.addEventListener('click', toggle);
-        el.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggle();
-          }
-        });
-      });
-
       document.querySelectorAll('[data-action="toggle-done"]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const ev = state.events.find(e => e.id === btn.dataset.id);
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const ev = state.events.find(item => item.id === btn.dataset.id);
           if (ev) {
             ev.done = !ev.done;
             saveEvents();
@@ -1447,239 +1431,92 @@ jobs:
         });
       });
 
-      document.querySelectorAll('[data-action="toggle-dismiss"]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const ev = state.events.find(e => e.id === btn.dataset.id);
-          if (ev) {
-            ev.dismissed = !ev.dismissed;
-            saveEvents();
-            renderTimeline();
-            showToast(ev.dismissed ? 'Item hidden' : 'Item restored');
+      document.querySelectorAll('[data-action="toggle-expand"]').forEach(el => {
+        const handleToggle = () => {
+          const id = el.dataset.id;
+          if (state.expandedIds.has(id)) {
+            state.expandedIds.delete(id);
+          } else {
+            state.expandedIds.add(id);
+          }
+          renderTimeline();
+        };
+        el.addEventListener('click', handleToggle);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleToggle();
           }
         });
       });
 
+      document.querySelectorAll('[data-action="archive"]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          archiveEventById(btn.dataset.id);
+        });
+      });
+
       document.querySelectorAll('[data-action="copy-subject"]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const subject = btn.dataset.subject || '';
-          copyTextToClipboard(subject, 'Copied email subject to search your inbox!');
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          copyTextToClipboard(btn.dataset.subject, 'Copied email subject to clipboard');
         });
       });
 
       document.querySelectorAll('[data-action="edit-link"]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const ev = state.events.find(e => e.id === btn.dataset.id);
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const ev = state.events.find(item => item.id === btn.dataset.id);
           if (!ev) return;
           state.editingLinkEventId = ev.id;
           document.getElementById('linkEditEventTitle').textContent = ev.title;
           document.getElementById('linkEditLabelInput').value = ev.newsletterLabel || '';
-          document.getElementById('linkEditUrlInput').value = ev.newsletterUrl || (ev.school === 'Infant' ? state.infantNewsletterUrl : state.juniorNewsletterUrl);
+          document.getElementById('linkEditUrlInput').value = ev.newsletterUrl || '';
           document.getElementById('linkEditModal').classList.remove('hidden');
-        });
-      });
-
-      document.querySelectorAll('[data-action="archive"]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          archiveEventById(btn.dataset.id);
         });
       });
     }
 
     // =========================================================================
-    // LIVE CLIENT-SIDE FETCH & GEMINI-POWERED EXTRACTION WORKFLOW
+    // LIVE REPOSITORY FEED SYNC (GEMINI-GENERATED events.json) & PARSER
     // =========================================================================
     function resetSyncProgressUI() {
       const dot = document.getElementById('syncProgressDot');
       const headline = document.getElementById('syncProgressHeadline');
-      const enginePill = document.getElementById('syncEnginePill');
       const stepsList = document.getElementById('syncStepsList');
-      const savedKey = localStorage.getItem(STORAGE_KEY_GEMINI) || '';
-      const hasGeminiKey = Boolean(savedKey);
-
-      const keyInput = document.getElementById('browserGeminiKeyInput');
-      if (keyInput) keyInput.value = savedKey;
 
       dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-      headline.textContent = 'Running live source checks...';
-      enginePill.textContent = hasGeminiKey
-        ? 'Tools: Multi-Proxy + Gemini 3 Flash (Search)'
-        : 'Tools: Multi-Proxy + Rule Parser';
+      headline.textContent = 'Checking GitHub Action Gemini feed (./events.json)...';
       stepsList.innerHTML = '';
     }
 
     function appendSyncStep(status, message) {
       const stepsList = document.getElementById('syncStepsList');
-      if (!stepsList) return;
-      const icons = {
-        running: '<span class="text-amber-400 font-bold">&#9679;</span>',
-        ok: '<span class="text-emerald-400 font-bold">&#10003;</span>',
-        warn: '<span class="text-amber-300 font-bold">&#9888;</span>',
-        info: '<span class="text-sky-400 font-bold">&#8594;</span>'
+      const iconMap = {
+        running: '<span class="text-amber-400">&#9679;</span>',
+        ok: '<span class="text-emerald-400">&#10003;</span>',
+        warn: '<span class="text-amber-300">&#9888;</span>',
+        info: '<span class="text-sky-300">&rarr;</span>'
       };
       const li = document.createElement('li');
       li.className = 'flex items-start gap-2 leading-snug';
-      li.innerHTML = `<span class="shrink-0 mt-0.5">${icons[status] || icons.info}</span><span class="break-words">${escapeHTML(message)}</span>`;
+      li.innerHTML = `${iconMap[status] || iconMap.info}<span>${escapeHTML(message)}</span>`;
       stepsList.appendChild(li);
       stepsList.scrollTop = stepsList.scrollHeight;
     }
 
-    function finishSyncProgressUI(totalFound, anyLiveFetched) {
+    function finishSyncProgressUI(newlyQueued, repoReached) {
       const dot = document.getElementById('syncProgressDot');
       const headline = document.getElementById('syncProgressHeadline');
-      dot.className = anyLiveFetched
-        ? 'w-2 h-2 rounded-full bg-emerald-400'
-        : 'w-2 h-2 rounded-full bg-sky-400';
-      headline.textContent = totalFound > 0
-        ? `Scan complete — ${totalFound} new event${totalFound === 1 ? '' : 's'} queued below for review`
-        : 'Scan complete — paste email/Sway text below or add Gemini Key above';
-    }
-
-    async function fetchHtmlViaProxyCascade(targetUrl, label) {
-      const proxies = [
-        {
-          name: 'AllOrigins',
-          buildUrl: (u) => `https://api.allorigins.win/get?url=${encodeURIComponent(u)}`,
-          extractHtml: async (res) => {
-            const json = await res.json();
-            return json && json.contents ? json.contents : '';
-          }
-        },
-        {
-          name: 'CorsProxy.io',
-          buildUrl: (u) => `https://corsproxy.io/?${encodeURIComponent(u)}`,
-          extractHtml: async (res) => await res.text()
-        }
-      ];
-
-      for (const proxy of proxies) {
-        appendSyncStep('running', `Trying ${proxy.name} proxy for ${label}...`);
-        try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 5000);
-          const resp = await fetch(proxy.buildUrl(targetUrl), { signal: controller.signal });
-          clearTimeout(timer);
-
-          if (!resp.ok) {
-            appendSyncStep('warn', `${proxy.name} returned HTTP ${resp.status} for ${label}.`);
-            continue;
-          }
-          const html = await proxy.extractHtml(resp);
-          if (!html || html.length < 200 || /403\s+Forbidden|Access\s+Denied/i.test(html.slice(0, 800))) {
-            appendSyncStep('warn', `${proxy.name}: Blocked by school firewall (e4education 403).`);
-            continue;
-          }
-          return html;
-        } catch (_) {
-          appendSyncStep('warn', `${proxy.name}: Timed out connecting to ${label}.`);
-        }
+      dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      if (newlyQueued > 0) {
+        headline.textContent = `Found ${newlyQueued} new event${newlyQueued === 1 ? '' : 's'} — review below`;
+      } else if (repoReached) {
+        headline.textContent = 'Up to date with latest Gemini feed';
+      } else {
+        headline.textContent = 'Ready — paste an email or Sway snippet below';
       }
-      return '';
-    }
-
-    async function extractWithGeminiAI(rawContent, schoolHint, sourceLabel, sourceUrl, useWebSearchFallback = false) {
-      const savedKey = localStorage.getItem(STORAGE_KEY_GEMINI) || '';
-      if (!savedKey) throw new Error('No browser Gemini API key saved');
-
-      const attempts = useWebSearchFallback
-        ? [
-            { model: 'gemini-3-flash-preview', useSearch: true },
-            { model: 'gemini-3.1-flash-lite-preview', useSearch: true }
-          ]
-        : [
-            { model: 'gemini-3-flash-preview', useSearch: false },
-            { model: 'gemini-3.1-flash-lite-preview', useSearch: false }
-          ];
-
-      const prompt = useWebSearchFallback
-        ? `Search the web for the latest upcoming school calendar dates and newsletters for Heatherside Infant School (Fleet, Hampshire - Year 1 & Whole School) and Heatherside Junior School (Fleet, Hampshire - Year 3 & Whole School) on or after ${state.todayISO}.
-Return ONLY a valid JSON array (no markdown fences) where each object has keys: "school" ("Infant" or "Junior"), "yearGroup" ("Year 1", "Year 3", or "Whole School"), "date" ("YYYY-MM-DD"), "title", "actionType" ("Arbor / Scopay", "Bring / Wear", "Parent Attend", or "Info Only"), "actionText", and "notes".`
-        : `Extract upcoming actionable school calendar events for parents from this ${schoolHint} School communication.
-Ignore generic link titles like "Newsletter 5th March Sway Link" or "Go to this Sway". Only return real events with specific dates on or after ${state.todayISO}.
-Return ONLY a valid JSON array (no markdown fences) where each object has keys: "school" ("Infant" or "Junior"), "yearGroup" (e.g. "Year 1", "Year 3", "Whole School"), "date" ("YYYY-MM-DD"), "title", "actionType" ("Arbor / Scopay", "Bring / Wear", "Parent Attend", or "Info Only"), "actionText", and "notes".
-
-Source: ${sourceLabel} (${sourceUrl})
-Content:
-${rawContent.slice(0, 14000)}`;
-
-      let json = null;
-      let lastErr = 'Gemini API rate limit reached';
-
-      for (const attempt of attempts) {
-        appendSyncStep('running', `Querying ${attempt.model}${attempt.useSearch ? ' (Google Search grounding)' : ''}...`);
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${attempt.model}:generateContent?key=${savedKey}`;
-        const payload = {
-          contents: [{ parts: [{ text: prompt }] }],
-          ...(attempt.useSearch ? { tools: [{ google_search: {} }] } : {}),
-          generationConfig: { temperature: 0.1 }
-        };
-
-        const res = await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (res.ok) {
-          json = await res.json();
-          break;
-        }
-
-        const errBody = await res.text().catch(() => '');
-        let apiMsg = '';
-        try {
-          const parsed = JSON.parse(errBody);
-          apiMsg = parsed?.error?.message || '';
-        } catch (_) {}
-
-        if (res.status === 429) {
-          lastErr = apiMsg
-            ? `Quota/rate limit (429): ${apiMsg}`
-            : `HTTP 429 rate/quota limit on ${attempt.model} (Google AI Studio free tier limits Google Search grounding calls).`;
-          appendSyncStep('warn', `${attempt.model} hit 429 quota limit — trying fallback...`);
-          await new Promise(r => setTimeout(r, 900));
-          continue;
-        }
-
-        if (res.status === 404) {
-          lastErr = `Model ${attempt.model} unavailable (404)`;
-          appendSyncStep('warn', `${attempt.model} unavailable (404) — trying next model...`);
-          continue;
-        }
-
-        throw new Error(`HTTP ${res.status} on ${attempt.model}${apiMsg ? ': ' + apiMsg : ''}`);
-      }
-
-      if (!json) {
-        if (useWebSearchFallback) {
-          appendSyncStep('info', 'Tip: Free-tier Google Search grounding has a strict daily cap in Google AI Studio. Pasting email/Sway text below uses standard Gemini text extraction (much higher quota) or works offline with 0 quota.');
-        }
-        throw new Error(lastErr);
-      }
-
-      const parts = json?.candidates?.[0]?.content?.parts || [];
-      const rawText = parts.map(p => p.text || '').join('\n').trim();
-      const cleaned = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-      const startIdx = cleaned.indexOf('[');
-      const endIdx = cleaned.lastIndexOf(']');
-      if (startIdx === -1 || endIdx === -1) return [];
-
-      const items = JSON.parse(cleaned.slice(startIdx, endIdx + 1));
-      return items
-        .filter(item => item.date && item.title && item.date >= state.todayISO && !isNoiseNewsletterLink(item.title))
-        .map((item, idx) => ({
-          syncId: `gemini-${Date.now()}-${idx}`,
-          school: item.school === 'Infant' ? 'Infant' : (item.school === 'Junior' ? 'Junior' : schoolHint),
-          yearGroup: item.yearGroup || 'Whole School',
-          date: item.date,
-          title: item.title,
-          actionType: item.actionType || 'Info Only',
-          actionText: item.actionText || '',
-          notes: item.notes || '',
-          sourceType: 'newsletter',
-          newsletterLabel: sourceLabel,
-          newsletterUrl: item.school === 'Infant' ? state.infantNewsletterUrl : sourceUrl,
-          selected: isRelevantToMyChildren(item)
-        }));
     }
 
     async function runAutomatedFetch() {
@@ -1700,16 +1537,17 @@ ${rawContent.slice(0, 14000)}`;
         ...state.fetchedCandidates.map(getEventSignature)
       ]);
 
-      let anyLiveFetched = false;
+      let repoReached = false;
       let newlyQueued = 0;
 
-      // Step 1: Check ./events.json in the repository if hosted on GitHub Pages
-      appendSyncStep('running', 'Checking repository feed (./events.json)...');
+      appendSyncStep('running', 'Fetching ./events.json generated by your GitHub Action (secrets.GEMINI_API_KEY)...');
       try {
         const repoRes = await fetch(`./events.json?t=${Date.now()}`, { cache: 'no-store' });
         if (repoRes.ok) {
+          repoReached = true;
           const payload = await repoRes.json();
           const list = Array.isArray(payload) ? payload : (payload.events || []);
+          const updatedAt = payload.updatedAt ? ` (updated ${payload.updatedAt.slice(0, 16).replace('T', ' ')} UTC)` : '';
           let repoCount = 0;
           list.forEach((item, idx) => {
             if (!item.date || !item.title || item.date < state.todayISO || isNoiseNewsletterLink(item.title)) return;
@@ -1726,110 +1564,25 @@ ${rawContent.slice(0, 14000)}`;
                 actionText: item.actionText || '',
                 notes: item.notes || '',
                 sourceType: item.sourceType || 'newsletter',
-                newsletterLabel: item.newsletterLabel || 'GitHub Feed',
-                newsletterUrl: item.newsletterUrl || state.juniorNewsletterUrl,
+                newsletterLabel: item.newsletterLabel || (item.school === 'Infant' ? 'Infant Calendar' : 'Junior Newsletter / Sway'),
+                newsletterUrl: item.newsletterUrl || (item.school === 'Infant' ? state.infantNewsletterUrl : state.juniorNewsletterUrl),
                 selected: isRelevantToMyChildren(item)
               });
               repoCount++;
               newlyQueued++;
             }
           });
-          anyLiveFetched = true;
-          appendSyncStep('ok', `Repository ./events.json loaded (${repoCount} new event${repoCount === 1 ? '' : 's'} queued).`);
+          appendSyncStep('ok', `Loaded ./events.json${updatedAt} — ${repoCount} new event${repoCount === 1 ? '' : 's'} queued for review.`);
           renderFetchedCandidates();
         } else {
-          appendSyncStep('info', 'Repository ./events.json not present yet — checking live school URLs.');
+          appendSyncStep('info', 'No ./events.json file found yet — trigger "Daily Heatherside School Scraper" in your GitHub Actions tab.');
         }
       } catch (_) {
-        appendSyncStep('info', 'Repository ./events.json not available in local preview — checking live school URLs.');
+        appendSyncStep('info', 'Running in local preview without ./events.json — paste any email or Sway text below to extract events.');
       }
 
-      // Step 2: Try proxy cascade on both Heatherside websites
-      const targets = [
-        { school: 'Infant', url: state.infantNewsletterUrl, label: 'Heatherside Infant Calendar' },
-        { school: 'Junior', url: state.juniorNewsletterUrl, label: 'Heatherside Junior Newsletters Hub' }
-      ];
-
-      for (const target of targets) {
-        const html = await fetchHtmlViaProxyCascade(target.url, target.label);
-        if (!html) continue;
-
-        anyLiveFetched = true;
-        appendSyncStep('ok', `Downloaded ${target.label} (${html.length.toLocaleString()} chars).`);
-        const doc = new DOMParser().parseFromString(html, 'text/html');
-        let contentText = doc.body ? doc.body.innerText : '';
-        let effectiveUrl = target.url;
-        let effectiveLabel = target.label;
-
-        if (target.school === 'Junior') {
-          const swayAnchor = Array.from(doc.querySelectorAll('a[href*="sway.cloud.microsoft"], a[href*="sway.office.com"]'))[0];
-          if (swayAnchor && swayAnchor.href) {
-            appendSyncStep('running', `Found latest Sway link — fetching newsletter contents...`);
-            const swayHtml = await fetchHtmlViaProxyCascade(swayAnchor.href, 'Latest Junior Sway');
-            if (swayHtml) {
-              const swayDoc = new DOMParser().parseFromString(swayHtml, 'text/html');
-              contentText += '\n' + (swayDoc.body ? swayDoc.body.innerText : '');
-              effectiveUrl = swayAnchor.href;
-              effectiveLabel = 'Latest Junior Sway Newsletter';
-            }
-          }
-        }
-
-        let candidates = [];
-        try {
-          candidates = await extractWithGeminiAI(contentText, target.school, effectiveLabel, effectiveUrl, false);
-        } catch (_) {
-          const blocks = Array.from(doc.querySelectorAll('li, p, h3, h4, .calendar-event, .event-title'))
-            .map(el => el.textContent.replace(/\s+/g, ' ').trim())
-            .filter(t => t.length > 12 && t.length < 180 && !isNoiseNewsletterLink(t));
-          for (const block of blocks) {
-            candidates.push(...extractCandidatesFromText(block, target.school, 'newsletter', effectiveUrl));
-          }
-        }
-
-        let targetAdded = 0;
-        for (const c of candidates) {
-          if (c.date < state.todayISO || isNoiseNewsletterLink(c.title)) continue;
-          const sig = getEventSignature(c);
-          if (!existingSignatures.has(sig)) {
-            existingSignatures.add(sig);
-            state.fetchedCandidates.push(c);
-            targetAdded++;
-            newlyQueued++;
-          }
-        }
-        appendSyncStep('ok', `Extracted ${targetAdded} new event${targetAdded === 1 ? '' : 's'} from ${effectiveLabel}.`);
-        renderFetchedCandidates();
-      }
-
-      // Step 3: If school firewalls blocked proxies and a browser Gemini key is saved, use Gemini Search grounding
-      const savedGeminiKey = localStorage.getItem(STORAGE_KEY_GEMINI) || '';
-      if (!anyLiveFetched && savedGeminiKey) {
-        appendSyncStep('info', 'Direct proxies blocked by school firewall — falling back to Gemini + Google Search...');
-        try {
-          const aiResults = await extractWithGeminiAI('', 'Junior', 'Gemini Search Grounding', state.juniorNewsletterUrl, true);
-          let aiAdded = 0;
-          for (const c of aiResults) {
-            const sig = getEventSignature(c);
-            if (!existingSignatures.has(sig)) {
-              existingSignatures.add(sig);
-              state.fetchedCandidates.push(c);
-              aiAdded++;
-              newlyQueued++;
-            }
-          }
-          anyLiveFetched = true;
-          appendSyncStep('ok', `Gemini Search found ${aiAdded} new upcoming event${aiAdded === 1 ? '' : 's'}.`);
-          renderFetchedCandidates();
-        } catch (err) {
-          appendSyncStep('warn', `Gemini Search fallback error: ${err.message}`);
-        }
-      } else if (!anyLiveFetched && !savedGeminiKey) {
-        appendSyncStep('info', 'Tip: Click "Gemini Key" above to enable Google Search fallback, or paste email/Sway text below.');
-      }
-
-      finishSyncProgressUI(newlyQueued, anyLiveFetched);
-      openSyncReviewModal(anyLiveFetched);
+      finishSyncProgressUI(newlyQueued, repoReached);
+      openSyncReviewModal(repoReached);
 
       btn.disabled = false;
       spinner.classList.remove('animate-spin');
@@ -1840,7 +1593,7 @@ ${rawContent.slice(0, 14000)}`;
       const lines = rawText
         .split(/\n+/)
         .map(l => l.trim())
-        .filter(l => l.length > 4);
+        .filter(l => l.length > 4 && !isNoiseNewsletterLink(l));
 
       if (lines.length === 0) return [];
 
@@ -1899,7 +1652,7 @@ ${rawContent.slice(0, 14000)}`;
         const yearGroup = detectYearGroup(`${line} ${subjectOrUrl}`);
         const date = detectDateISO(line);
         const { actionType, actionText } = detectAction(line);
-        const cleanTitle = line.length > 90 ? `${line.slice(0, 87)}...` : line;
+        const cleanTitle = line.length > 110 ? `${line.slice(0, 107)}...` : line;
 
         const candidate = {
           syncId: `imported-${Date.now()}-${i}`,
@@ -1931,7 +1684,7 @@ ${rawContent.slice(0, 14000)}`;
       });
     }
 
-    function openSyncReviewModal(liveSiteReachable) {
+    function openSyncReviewModal(repoReached) {
       const modal = document.getElementById('syncReviewModal');
       const summaryBar = document.getElementById('scanSourceSummary');
       const countPill = document.getElementById('fetchedCountPill');
@@ -1946,7 +1699,7 @@ ${rawContent.slice(0, 14000)}`;
             <span class="w-1.5 h-1.5 rounded-full bg-indigo-700"></span> Junior Newsletters &nearr;
           </a>
         </div>
-        <span class="text-slate-500">${liveSiteReachable ? 'Live scan complete' : 'Paste email or Sway text below'}</span>
+        <span class="text-slate-500">${repoReached ? 'GitHub Gemini feed synced' : 'Paste email or Sway text below'}</span>
       `;
 
       renderFetchedCandidates();
@@ -2158,82 +1911,21 @@ ${rawContent.slice(0, 14000)}`;
       // Automated Sync & Import Button
       document.getElementById('syncEventsBtn').addEventListener('click', runAutomatedFetch);
 
-      // Browser Gemini API Key Drawer Controls
-      document.getElementById('toggleGeminiKeyBtn').addEventListener('click', () => {
-        document.getElementById('geminiKeyDrawer').classList.toggle('hidden');
-      });
-      document.getElementById('saveBrowserGeminiKeyBtn').addEventListener('click', () => {
-        const val = document.getElementById('browserGeminiKeyInput').value.trim();
-        if (!val) {
-          showToast('Enter a Gemini API key first');
-          return;
-        }
-        localStorage.setItem(STORAGE_KEY_GEMINI, val);
-        document.getElementById('geminiKeyDrawer').classList.add('hidden');
-        showToast('Gemini API key saved locally');
-        runAutomatedFetch();
-      });
-      document.getElementById('clearBrowserGeminiKeyBtn').addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_KEY_GEMINI);
-        document.getElementById('browserGeminiKeyInput').value = '';
-        showToast('Cleared saved Gemini API key');
-      });
-
-      // Parse pasted email/newsletter text into review candidates (uses Gemini AI if key is saved, otherwise local parser)
-      document.getElementById('parsePastedBtn').addEventListener('click', async () => {
+      // Parse pasted email/newsletter text into review candidates
+      document.getElementById('parsePastedBtn').addEventListener('click', () => {
         const rawText = document.getElementById('rawCommsInput').value;
         if (!rawText.trim()) {
           showToast('Paste an email or newsletter snippet first');
           return;
         }
-        const parseBtn = document.getElementById('parsePastedBtn');
         const schoolOverride = document.getElementById('importSchoolSelect').value;
         const sourceType = document.getElementById('importSourceSelect').value;
         const subjectOrUrl = document.getElementById('importSubjectOrUrlInput').value.trim();
 
-        const schoolHint = schoolOverride === 'auto'
-          ? (/\binfant|\byear\s*1\b|\by1\b/i.test(`${rawText} ${subjectOrUrl}`) ? 'Infant' : 'Junior')
-          : schoolOverride;
-
-        parseBtn.disabled = true;
-        parseBtn.textContent = 'Extracting...';
-
-        let extracted = [];
-        const savedKey = localStorage.getItem(STORAGE_KEY_GEMINI) || '';
-        if (savedKey) {
-          try {
-            appendSyncStep('running', 'Using Gemini 3 Flash (text mode) to parse pasted communication...');
-            extracted = await extractWithGeminiAI(
-              rawText,
-              schoolHint,
-              sourceType === 'email' ? 'Parent Email' : 'Sway Newsletter',
-              subjectOrUrl || (schoolHint === 'Infant' ? state.infantNewsletterUrl : state.juniorNewsletterUrl),
-              false
-            );
-            if (sourceType === 'email') {
-              extracted.forEach(item => {
-                item.sourceType = 'email';
-                item.emailSubject = subjectOrUrl || item.title;
-                item.emailSender = item.school === 'Infant'
-                  ? 'adminoffice@heatherside-inf.hants.sch.uk'
-                  : 'adminoffice@heatherside-jun.hants.sch.uk';
-                item.emailReceived = formatDisplayDate(state.todayISO);
-              });
-            }
-            appendSyncStep('ok', `Gemini AI extracted ${extracted.length} structured event${extracted.length === 1 ? '' : 's'}.`);
-          } catch (err) {
-            appendSyncStep('warn', `Gemini text parse fell back to local parser (${err.message})`);
-            extracted = extractCandidatesFromText(rawText, schoolOverride, sourceType, subjectOrUrl);
-          }
-        } else {
-          extracted = extractCandidatesFromText(rawText, schoolOverride, sourceType, subjectOrUrl);
-        }
-
+        const extracted = extractCandidatesFromText(rawText, schoolOverride, sourceType, subjectOrUrl);
         state.fetchedCandidates.push(...extracted);
         document.getElementById('rawCommsInput').value = '';
         renderFetchedCandidates();
-        parseBtn.disabled = false;
-        parseBtn.textContent = 'Extract to Review List';
         showToast(`Extracted ${extracted.length} item${extracted.length === 1 ? '' : 's'} for review`);
       });
 
