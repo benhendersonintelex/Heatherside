@@ -138,15 +138,23 @@ def call_gemini_extract(today_iso: str, scraped_context: str, use_search_groundi
                 print(f"Success: Extracted events via {model_name} (search={use_search_grounding}).")
                 break
             if resp.status_code in (404, 429):
-                print(f"Info: {model_name} returned HTTP {resp.status_code}, trying next model...")
-                time.sleep(1.5)
+                err_msg = ""
+                try:
+                    err_msg = resp.json().get("error", {}).get("message", "")
+                except Exception:
+                    err_msg = resp.text[:200]
+                print(f"Info: {model_name} returned HTTP {resp.status_code} ({err_msg.splitlines()[0] if err_msg else ''}), trying next model...")
+                time.sleep(2.0)
                 continue
             print(f"Warning: {model_name} returned HTTP {resp.status_code}: {resp.text[:300]}")
         except Exception as req_err:
             print(f"Warning: Request error on {model_name}: {req_err}")
 
     if not resp or not resp.ok:
-        print("Warning: All Gemini model attempts failed or hit quota limits; preserving existing events.json.")
+        if use_search_grounding:
+            print("Info: Google Search grounding quota hit 429 — retrying standard Gemini extraction without search grounding...")
+            return call_gemini_extract(today_iso, scraped_context, use_search_grounding=False)
+        print("Warning: All Gemini model attempts hit quota limits; preserving existing events.json.")
         return []
 
     data = resp.json()
