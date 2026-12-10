@@ -1,121 +1,180 @@
 import datetime
 import json
+import os
 import re
 import requests
 from bs4 import BeautifulSoup
 
 INFANT_URL = "https://www.heathersideinfantschool.co.uk/calendar/?calid=1&pid=6&viewid=1"
 JUNIOR_URL = "https://www.heatherside-jun.hants.sch.uk/page/?title=Newsletters+and+Whole+School+Events&pid=30"
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; HeathersideFamilyPlanner/1.0)"
+BROWSER_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-GB,en-US;q=0.9,en;q=0.8",
+    "Referer": "https://www.google.co.uk/",
 }
 
-MONTHS = {
-    "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
-    "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6, "jul": 7, "july": 7,
-    "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9,
-    "oct": 10, "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12,
-}
 
-DATE_RE = re.compile(
-    r"\b(\d{1,2})(?:st|nd|rd|th)?\s+"
-    r"(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|"
-    r"Aug(?:ust)?|Sep(?:t|tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
-    r"(?:\s+(202\d))?\b",
-    re.IGNORECASE,
-)
-
-
-def parse_date_iso(text: str, today: datetime.date) -> str | None:
-    match = DATE_RE.search(text)
-    if not match:
-        return None
-    day = int(match.group(1))
-    month = MONTHS[match.group(2).lower()]
-    if match.group(3):
-        year = int(match.group(3))
-    else:
-        year = today.year + 1 if (month < today.month - 2) else today.year
+def try_direct_fetch(url: str) -> tuple[str, BeautifulSoup | None]:
     try:
-        parsed = datetime.date(year, month, day)
-        return parsed.isoformat() if parsed >= today else None
-    except ValueError:
-        return None
-
-
-def detect_year_group(text: str) -> str:
-    m = re.search(r"\b(Year\s*[R1-6]|Y[R1-6])\b", text, re.IGNORECASE)
-    if not m:
-        return "Whole School"
-    token = re.sub(r"\s+", "", m.group(1)).upper()
-    if token in ("YR", "YEARR"):
-        return "Year R"
-    num = token.replace("YEAR", "").replace("Y", "")
-    return f"Year {num}"
-
-
-def detect_action(text: str) -> tuple[str, str]:
-    lower = text.lower()
-    if any(w in lower for w in ("arbor", "scopay", "consent", "pay", "£", "book")):
-        return "Arbor / Scopay", "Check Arbor / Scopay"
-    if any(w in lower for w in ("wear", "bring", "jumper", "costume", "kit", "uniform")):
-        return "Bring / Wear", "Check items to bring/wear"
-    if any(w in lower for w in ("parent", "attend", "assembly", "performance", "carol", "invite")):
-        return "Parent Attend", "Parent attendance"
-    return "Info Only", ""
-
-
-def scrape_page(url: str, school: str, label: str, today: datetime.date) -> list[dict]:
-    results = []
-    seen = set()
-    try:
-        resp = requests.get(url, headers=HEADERS, timeout=15)
+        resp = requests.get(url, headers=BROWSER_HEADERS, timeout=20)
+        if resp.status_code == 403:
+            print(f"Info: {url} returned 403 from GitHub runner IP — using Gemini web grounding.")
+            return "", None
         resp.raise_for_status()
         soup = BeautifulSoup(resp.text, "html.parser")
-        for el in soup.select("li, p, h3, h4, a, .calendar-event, .event-title"):
-            text = re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip()
-            if not (10 <= len(text) <= 180):
-                continue
-            date_iso = parse_date_iso(text, today)
-            if not date_iso:
-                continue
-            title = text[:95] + ("..." if len(text) > 95 else "")
-            key = (school, date_iso, title.lower())
-            if key in seen:
-                continue
-            seen.add(key)
-            action_type, action_text = detect_action(text)
-            results.append({
-                "school": school,
-                "yearGroup": detect_year_group(text),
-                "date": date_iso,
-                "title": title,
-                "actionType": action_type,
-                "actionText": action_text,
-                "notes": text,
-                "sourceType": "newsletter",
-                "newsletterLabel": label,
-                "newsletterUrl": url,
-            })
+        for tag in soup(["script", "style", "nav", "footer"]):
+            tag.decompose()
+        text = re.sub(r"\n{2,}", "\n", soup.get_text("\n", strip=True))
+        return text[:15000], soup
     except Exception as exc:
-        print(f"Warning: could not scrape {school} ({exc})")
-    return results
+        print(f"Info: direct fetch skipped for {url} ({exc})")
+        return "", None
+
+
+def find_latest_sway_url(soup: BeautifulSoup | None) -> str:
+    if not soup:
+        return JUNIOR_URL
+    for a in soup.find_all("a", href=True):
+        href = a["href"]
+        if "sway.cloud.microsoft" in href or "sway.office.com" in href:
+            return href
+    return JUNIOR_URL
+
+
+def load_existing_future_events(today_iso: str) -> list[dict]:
+    if not os.path.exists("events.json"):
+        return []
+    try:
+        with open("events.json", "r", encoding="utf-8") as f:
+            data = json.load(f)
+        items = data.get("events", []) if isinstance(data, dict) else data
+        return [e for e in items if isinstance(e, dict) and e.get("date", "") >= today_iso]
+    except Exception:
+        return []
+
+
+def extract_events_with_gemini(
+    infant_text: str,
+    junior_text: str,
+    latest_sway_url: str,
+    today: datetime.date,
+) -> list[dict]:
+    if not GEMINI_API_KEY:
+        print("Warning: GEMINI_API_KEY secret is not set.")
+        return []
+
+    scraped_context = ""
+    if infant_text.strip() or junior_text.strip():
+        scraped_context = f"""
+Directly scraped page text (combine with Google Search results):
+--- INFANT CALENDAR ---
+{infant_text[:6000]}
+
+--- JUNIOR NEWSLETTERS / SWAY ({latest_sway_url}) ---
+{junior_text[:8000]}
+"""
+
+    prompt = f"""Today's date is {today.isoformat()}.
+Use Google Search to check the latest official dates, term dates, calendar entries, and weekly Sway newsletters for:
+1. Heatherside Infant School, Fleet, Hampshire (heathersideinfantschool.co.uk) — especially Year 1 and Whole School events.
+2. Heatherside Junior School, Fleet, Hampshire (heatherside-jun.hants.sch.uk) — especially Year 3 and Whole School events, including weekly Sway newsletter reminders.
+
+Extract real, specific upcoming school events on or after {today.isoformat()}.
+{scraped_context}
+
+Respond with ONLY a valid JSON array (no markdown fences, no commentary) where each object has:
+- "school": "Infant" or "Junior"
+- "yearGroup": "Year R", "Year 1", "Year 2", "Year 3", "Year 4", "Year 5", "Year 6", or "Whole School"
+- "date": "YYYY-MM-DD"
+- "title": concise event title (NEVER generic link text like "Newsletter 5th March Sway Link" or "Go to this Sway")
+- "actionType": "Arbor / Scopay", "Bring / Wear", "Parent Attend", or "Info Only"
+- "actionText": short action reminder (or "" if Info Only)
+- "notes": 1-2 sentence parent summary with times/details
+"""
+
+    api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key={GEMINI_API_KEY}"
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "tools": [{"google_search": {}}],
+        "generationConfig": {"temperature": 0.1},
+    }
+
+    resp = requests.post(api_url, json=payload, timeout=60)
+    if not resp.ok:
+        print(f"Gemini API error ({resp.status_code}): {resp.text[:400]}")
+        resp.raise_for_status()
+
+    data = resp.json()
+    parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+    raw_text = "\n".join(p.get("text", "") for p in parts if "text" in p).strip()
+    raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.I).strip()
+
+    match = re.search(r"\[.*\]", raw_text, flags=re.S)
+    if not match:
+        print("Info: Gemini returned no JSON array. Raw output:", raw_text[:300])
+        return []
+
+    items = json.loads(match.group(0))
+    cleaned = []
+    for item in items:
+        date_str = str(item.get("date", "")).strip()
+        title_str = str(item.get("title", "")).strip()
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", date_str) or date_str < today.isoformat():
+            continue
+        if not title_str or re.search(r"sway\s*link|go\s+to\s+this\s+sway|read\s+full\s+story", title_str, re.I):
+            continue
+
+        school = "Infant" if str(item.get("school", "")).lower().startswith("inf") else "Junior"
+        cleaned.append({
+            "school": school,
+            "yearGroup": item.get("yearGroup") or "Whole School",
+            "date": date_str,
+            "title": title_str,
+            "actionType": item.get("actionType") or "Info Only",
+            "actionText": item.get("actionText") or "",
+            "notes": item.get("notes") or "",
+            "sourceType": "newsletter",
+            "newsletterLabel": "Infant School Calendar" if school == "Infant" else "Junior Newsletter / Sway",
+            "newsletterUrl": INFANT_URL if school == "Infant" else latest_sway_url,
+        })
+    return cleaned
 
 
 def main():
     today = datetime.date.today()
-    events = []
-    events.extend(scrape_page(INFANT_URL, "Infant", "Infant School Calendar", today))
-    events.extend(scrape_page(JUNIOR_URL, "Junior", "Junior Newsletters & Events", today))
+    today_iso = today.isoformat()
+
+    infant_text, _ = try_direct_fetch(INFANT_URL)
+    junior_hub_text, junior_soup = try_direct_fetch(JUNIOR_URL)
+    latest_sway_url = find_latest_sway_url(junior_soup)
+    sway_text, _ = try_direct_fetch(latest_sway_url) if latest_sway_url != JUNIOR_URL else ("", None)
+    combined_junior = f"{junior_hub_text}\n{sway_text}".strip()
+
+    fresh_events = extract_events_with_gemini(infant_text, combined_junior, latest_sway_url, today)
+    existing_events = load_existing_future_events(today_iso)
+
+    merged_by_key = {}
+    for ev in existing_events + fresh_events:
+        key = f"{ev['school']}|{ev['date']}|{ev['title'].lower().strip()}"
+        merged_by_key[key] = ev
+
+    final_events = sorted(merged_by_key.values(), key=lambda e: (e["date"], e["school"]))
 
     payload = {
-        "updatedAt": datetime.datetime.utcnow().isoformat() + "Z",
-        "events": events,
+        "updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "events": final_events,
     }
     with open("events.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
-    print(f"Wrote {len(events)} upcoming events to events.json")
+
+    print(f"Saved {len(final_events)} upcoming events ({len(fresh_events)} newly extracted by Gemini).")
 
 
 if __name__ == "__main__":
