@@ -4,7 +4,6 @@ import os
 import re
 import time
 import requests
-from bs4 import BeautifulSoup
 
 # ==============================================================================
 # CONFIGURATION
@@ -19,16 +18,6 @@ MODELS_TO_TRY = [
     "gemini-3.1-flash-lite-preview",
 ]
 
-HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/131.0.0.0 Safari/537.36"
-    ),
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-GB,en;q=0.9",
-}
-
 NOISE_PATTERNS = [
     re.compile(r"^newsletter\b.*(sway\s*link|pdf)?$", re.I),
     re.compile(r"^heatherside\s+(junior|infant)\s+school\s+newsletter\b", re.I),
@@ -42,119 +31,63 @@ def is_noise_title(title: str) -> bool:
     return not t or any(p.match(t) for p in NOISE_PATTERNS)
 
 
-def fetch_page_text(url: str, label: str) -> tuple[str, str]:
+def fetch_updates_via_gemini(today_iso: str) -> list[dict]:
     """
-    Attempts to fetch a school page and, if it is the Junior Newsletters hub,
-    follows the latest Microsoft Sway link. Gracefully handles 403 firewall blocks.
-    """
-    try:
-        resp = requests.get(url, headers=HEADERS, timeout=20)
-        if resp.status_code == 403 or "403 Forbidden" in resp.text[:800]:
-            print(f"Info: {label} returned 403 Forbidden (e4education firewall) — will use Gemini Search grounding.")
-            return "", url
-        resp.raise_for_status()
-
-        soup = BeautifulSoup(resp.text, "html.parser")
-        text = soup.get_text("\n", strip=True)
-        effective_url = url
-
-        # If this is the Junior hub, look for the newest Microsoft Sway link and read it too
-        if "heatherside-jun" in url:
-            sway_link = soup.find("a", href=re.compile(r"sway\.(cloud\.microsoft|office\.com)", re.I))
-            if sway_link and sway_link.get("href"):
-                sway_url = sway_link["href"]
-                try:
-                    sway_resp = requests.get(sway_url, headers=HEADERS, timeout=20)
-                    if sway_resp.ok:
-                        sway_soup = BeautifulSoup(sway_resp.text, "html.parser")
-                        text += "\n\n--- LATEST JUNIOR SWAY ---\n" + sway_soup.get_text("\n", strip=True)
-                        effective_url = sway_url
-                        print(f"Fetched latest Junior Sway: {sway_url}")
-                except Exception as sway_err:
-                    print(f"Warning: Could not fetch Sway link ({sway_err})")
-
-        return text, effective_url
-    except Exception as exc:
-        print(f"Info: Could not directly fetch {label} ({exc}) — will use Gemini Search grounding.")
-        return "", url
-
-
-def call_gemini_extract(today_iso: str, scraped_context: str, use_search_grounding: bool) -> list[dict]:
-    """
-    Calls Gemini 3 Flash (with fallback to Gemini 3.1 Flash-Lite on 429/404)
-    to extract structured upcoming school events as JSON.
+    Uses Gemini with Google Search grounding exclusively to check both
+    Heatherside Infant School and Heatherside Junior School calendars/newsletters
+    and extract structured upcoming events.
     """
     if not GEMINI_API_KEY:
-        print("Warning: GEMINI_API_KEY is not set. Skipping AI extraction.")
+        print("Error: GEMINI_API_KEY secret is not set.")
         return []
 
-    if use_search_grounding:
-        prompt = (
-            f"Search the web for the latest upcoming school calendar dates and weekly newsletters for "
-            f"Heatherside Infant School (Fleet, Hampshire - Year 1 and Whole School) and "
-            f"Heatherside Junior School (Fleet, Hampshire - Year 3 and Whole School) on or after {today_iso}.\n"
-            "Ignore generic newsletter link titles like 'Newsletter 5th March Sway Link' or 'Go to this Sway'. "
-            "Only include real school events, trips, non-uniform days, performances, deadlines, and term dates.\n"
-            "Return ONLY a valid JSON array (no markdown fences) where each object has keys:\n"
-            '- "school": "Infant" or "Junior"\n'
-            '- "yearGroup": "Year 1", "Year 3", or "Whole School"\n'
-            '- "date": "YYYY-MM-DD"\n'
-            '- "title": concise event title\n'
-            '- "actionType": "Arbor / Scopay", "Bring / Wear", "Parent Attend", or "Info Only"\n'
-            '- "actionText": short parent action summary (or empty string)\n'
-            '- "notes": helpful details\n'
-            '- "newsletterUrl": source URL if known'
-        )
-    else:
-        prompt = (
-            f"Extract all upcoming actionable school calendar events for parents on or after {today_iso} "
-            "from the scraped Heatherside Infant School and Heatherside Junior School content below.\n"
-            "Ignore generic link titles like 'Newsletter 5th March Sway Link' or 'Go to this Sway'.\n"
-            "Return ONLY a valid JSON array (no markdown fences) where each object has keys:\n"
-            '- "school": "Infant" or "Junior"\n'
-            '- "yearGroup": "Year 1", "Year 3", or "Whole School"\n'
-            '- "date": "YYYY-MM-DD"\n'
-            '- "title": concise event title\n'
-            '- "actionType": "Arbor / Scopay", "Bring / Wear", "Parent Attend", or "Info Only"\n'
-            '- "actionText": short parent action summary (or empty string)\n'
-            '- "notes": helpful details\n'
-            '- "newsletterUrl": source URL\n\n'
-            f"SCRAPED CONTENT:\n{scraped_context[:24000]}"
-        )
+    prompt = (
+        f"Search the web for the latest upcoming school calendar dates, diary dates, and weekly Sway newsletters for:\n"
+        f"1. Heatherside Infant School (Fleet, Hampshire — specifically Year 1 and Whole School)\n"
+        f"2. Heatherside Junior School (Fleet, Hampshire — specifically Year 3 and Whole School)\n"
+        f"Only include upcoming events on or after {today_iso}.\n"
+        "Ignore generic newsletter link titles like 'Newsletter 5th March Sway Link' or 'Go to this Sway'. "
+        "Extract real school events, trips, non-uniform days, performances, parent evenings, deadlines, and term dates.\n"
+        "Return ONLY a valid JSON array (no markdown fences) where each object has keys:\n"
+        '- "school": "Infant" or "Junior"\n'
+        '- "yearGroup": "Year 1", "Year 3", or "Whole School"\n'
+        '- "date": "YYYY-MM-DD"\n'
+        '- "title": concise event title\n'
+        '- "actionType": "Arbor / Scopay", "Bring / Wear", "Parent Attend", or "Info Only"\n'
+        '- "actionText": short parent action summary (or empty string)\n'
+        '- "notes": helpful details\n'
+        '- "newsletterUrl": source URL if known'
+    )
 
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
+        "tools": [{"google_search": {}}],
         "generationConfig": {"temperature": 0.1},
     }
-    if use_search_grounding:
-        payload["tools"] = [{"google_search": {}}]
 
     resp = None
     for model_name in MODELS_TO_TRY:
         api_url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
         try:
+            print(f"Querying {model_name} with Google Search grounding...")
             resp = requests.post(api_url, json=payload, timeout=60)
             if resp.ok:
-                print(f"Success: Extracted events via {model_name} (search={use_search_grounding}).")
+                print(f"Success: Extracted events via {model_name}.")
                 break
+            err_msg = ""
+            try:
+                err_msg = resp.json().get("error", {}).get("message", "")
+            except Exception:
+                err_msg = resp.text[:200]
+            print(f"Warning: {model_name} returned HTTP {resp.status_code}: {err_msg.splitlines()[0] if err_msg else ''}")
             if resp.status_code in (404, 429):
-                err_msg = ""
-                try:
-                    err_msg = resp.json().get("error", {}).get("message", "")
-                except Exception:
-                    err_msg = resp.text[:200]
-                print(f"Info: {model_name} returned HTTP {resp.status_code} ({err_msg.splitlines()[0] if err_msg else ''}), trying next model...")
                 time.sleep(2.0)
                 continue
-            print(f"Warning: {model_name} returned HTTP {resp.status_code}: {resp.text[:300]}")
         except Exception as req_err:
             print(f"Warning: Request error on {model_name}: {req_err}")
 
     if not resp or not resp.ok:
-        if use_search_grounding:
-            print("Info: Google Search grounding quota hit 429 — retrying standard Gemini extraction without search grounding...")
-            return call_gemini_extract(today_iso, scraped_context, use_search_grounding=False)
-        print("Warning: All Gemini model attempts hit quota limits; preserving existing events.json.")
+        print("Warning: Gemini could not complete search this run; keeping existing events.json.")
         return []
 
     data = resp.json()
@@ -184,7 +117,7 @@ def call_gemini_extract(today_iso: str, scraped_context: str, use_search_groundi
 
         default_url = INFANT_CALENDAR_URL if school == "Infant" else JUNIOR_HUB_URL
         valid_events.append({
-            "id": f"ev-auto-{date_str}-{idx}",
+            "id": f"ev-gemini-{date_str}-{idx}",
             "school": school,
             "yearGroup": str(item.get("yearGroup") or "Whole School").strip(),
             "date": date_str,
@@ -219,25 +152,11 @@ def load_existing_events(path: str, today_iso: str) -> list[dict]:
 
 def main() -> None:
     today_iso = datetime.date.today().isoformat()
-    print(f"Running Heatherside school sync for {today_iso}...")
+    print(f"Running Gemini-only Heatherside school sync for {today_iso}...")
 
-    infant_text, infant_url = fetch_page_text(INFANT_CALENDAR_URL, "Heatherside Infant Calendar")
-    junior_text, junior_url = fetch_page_text(JUNIOR_HUB_URL, "Heatherside Junior Newsletters Hub")
-
-    combined_context = ""
-    if infant_text:
-        combined_context += f"=== HEATHERSIDE INFANT SCHOOL ({infant_url}) ===\n{infant_text}\n\n"
-    if junior_text:
-        combined_context += f"=== HEATHERSIDE JUNIOR SCHOOL ({junior_url}) ===\n{junior_text}\n\n"
-
-    # If direct scraping succeeded, parse that HTML text; if blocked by 403, use Google Search grounding
-    if combined_context.strip():
-        new_events = call_gemini_extract(today_iso, combined_context, use_search_grounding=False)
-    else:
-        new_events = call_gemini_extract(today_iso, "", use_search_grounding=True)
-
-    # Merge with existing future events in events.json so nothing is lost if a run hits a quota limit
+    new_events = fetch_updates_via_gemini(today_iso)
     existing_events = load_existing_events("events.json", today_iso)
+
     merged_by_sig: dict[str, dict] = {}
     for ev in existing_events + new_events:
         sig = f"{ev['school']}|{ev['date']}|{ev['title'].lower().strip()}"
@@ -256,7 +175,7 @@ def main() -> None:
             ensure_ascii=False,
         )
 
-    print(f"Saved {len(final_events)} upcoming events to events.json ({len(new_events)} extracted this run).")
+    print(f"Saved {len(final_events)} upcoming events to events.json ({len(new_events)} found via Gemini).")
 
 
 if __name__ == "__main__":
